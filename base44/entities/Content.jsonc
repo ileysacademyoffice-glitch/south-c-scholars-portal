@@ -1,0 +1,97 @@
+{
+  "name": "Content",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": [
+        "news",
+        "staff",
+        "achievement",
+        "testimonial",
+        "photo"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "yellow",
+        "purple",
+        "pink"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "description": "Headline, staff name, or caption"
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Staff role, testimonial attribution, or short summary"
+    },
+    "body": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "identifies_learner": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows or names an identifiable learner"
+    },
+    "consent_confirmed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Administrator confirmed specific written consent for website use"
+    },
+    "wording_approved": {
+      "type": "boolean",
+      "default": false,
+      "description": "Testimonial giver or staff member approved exact wording"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "enumColors": [
+        "gray",
+        "green"
+      ],
+      "default": "draft"
+    }
+  },
+  "required": [
+    "kind",
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
