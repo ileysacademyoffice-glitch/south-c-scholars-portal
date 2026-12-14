@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Image } from "@/components/ui/image";
 import CtaBand from "@/components/site/CtaBand";
 import Eyebrow from "@/components/site/Eyebrow";
+import QuickLinks from "@/components/site/QuickLinks";
 import Reveal from "@/components/site/Reveal";
 import SectionHead from "@/components/site/SectionHead";
 import { listPublished } from "@/lib/server-fns";
@@ -38,8 +39,8 @@ const FALLBACK = [
 function pickPhotos(photos) {
   const seen = new Set();
   const unique = photos.filter((p) => {
-    if (!p.image_url || seen.has(p.title)) return false;
-    seen.add(p.title);
+    if (!p.image_url || seen.has(p.image_url)) return false;
+    seen.add(p.image_url);
     return true;
   });
   return unique.length ? unique.slice(0, 3) : FALLBACK;
@@ -95,6 +96,8 @@ function Home() {
           </ul>
         </div>
       </section>
+
+      <QuickLinks />
 
       <section className="bg-secondary/70">
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
