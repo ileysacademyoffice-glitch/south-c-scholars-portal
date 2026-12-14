@@ -49,6 +49,7 @@ export default {
         },
         swatch: {
           midnight: 'hsl(var(--swatch-midnight))',
+          maroon: 'hsl(var(--swatch-maroon))',
           white: 'hsl(var(--swatch-white))',
           black: 'hsl(var(--swatch-black))'
         },

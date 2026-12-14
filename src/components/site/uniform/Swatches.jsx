@@ -6,7 +6,7 @@ export default function Swatches({ items }) {
   return (
     <section className="rounded-3xl border border-border bg-background p-5 md:p-7">
       <h3 className="font-heading text-2xl font-semibold text-navy md:text-3xl">Colour swatches</h3>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map(({ key, uses }) => {
           const swatch = SWATCHES[key];
           return (

@@ -2,22 +2,24 @@
 // and Category B (Grade 7 and above). Every class in a category shares the same garments;
 // only the age and size labels change, except that Playgroup and PP1 girls get a smaller cut
 // of the same dress (see `swap` on those grades). Garment images are illustrative product
-// renders (clothing only, no people) made to the school's specification; the crest on the
-// vest, coat and girls' dress and the jacket-back branding are the genuine school logo,
-// composited in. Every girls' school dress has long white shirt sleeves with buttoned cuffs,
-// and every girls' dress has a plain front and a concealed back zip.
+// renders (clothing only, no people) made to the school's specification; Category A's formal
+// uniform follows photos of the real uniform. The crest on the sweater, fleece, vest and coat
+// and the jacket-back branding are the genuine school logo, composited in. Every girls' school
+// dress has long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip.
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 const gen = (id) => `${M}${id}_generated_image.png`;
 
 export const GARMENTS = {
-  shirt: { name: "White school shirt", note: "Long sleeves", src: gen("d166cd8af6a7e82173587bce329485c9") },
-  tie: { name: "School tie", note: "Midnight blue, fine white stripes", src: gen("fa8b15d5fcb1ba3c9cd363d1c3151411") },
+  shirt: { name: "White school shirt", note: "Long sleeves, chest pocket", src: gen("617f16011b2763365d52833e986b1cb4") },
+  tie: { name: "School tie", note: "Midnight blue, diagonal white stripes", src: gen("fa8b15d5fcb1ba3c9cd363d1c3151411") },
+  sweater: { name: "School sweater", note: "Maroon V-neck, white-striped trim, school crest", src: `${M}1194ab8e402dc9dc77129c154c658fb4_ileys-school-sweater.png` },
+  fleece: { name: "Fleece jacket", note: "Maroon, hooded, full zip, school crest", src: `${M}2300ffb6528846c43a14cc9502667173_ileys-fleece-jacket.png` },
   trousers: { name: "School trousers", note: "Midnight blue", src: gen("387a7accdddf3c70f5d26bdb678a1055") },
   schoolShoes: { name: "School shoes", note: "Plain black", src: gen("7cbfe6218fe8b1abde4a3f23817c513f") },
-  dress: { name: "School dress", tag: "Front", note: "White shirt sleeves with buttoned cuffs, school tartan", src: `${M}796d72d1ea11cbc285e184624f987ad7_ileys-girls-dress-front.png` },
-  dressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: `${M}03f9a4a4ed5955dd89e096b665c18033_ileys-girls-dress-back.png` },
-  dressEarly: { name: "School dress", tag: "Front", note: "Same design, cut for the youngest girls", src: `${M}1c5b6b6c2e485b124b77ba04d6886e1f_ileys-girls-dress-front-early.png` },
-  dressEarlyBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: `${M}29a840788b7f4d5638314134bd08a77e_ileys-girls-dress-back-early.png` },
+  dress: { name: "School dress", tag: "Front", note: "Tartan, maroon waistband, white shirt sleeves", src: gen("4a8854b668ea3eaf3f7e2de751fca63e") },
+  dressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("07d3da8b4edeb63eb622394166682c69") },
+  dressEarly: { name: "School dress", tag: "Front", note: "Same design, cut for the youngest girls", src: gen("e82558ee63341d0c7295727e0fc49d71") },
+  dressEarlyBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("b8b0b9011fae20bb47765e35f2dc5550") },
   collarDress: { name: "School dress", tag: "Front", note: "White collar, white shirt sleeves with buttoned cuffs", src: `${M}45bf4cc5d4c5fba14b8e1a122f4bbbea_ileys-girls-dress-b-front.png` },
   collarDressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("45546c53ebee64d7fb470c382a87752d") },
   hijab: { name: "School veil", note: "White, covers the hair, shoulders and chest", src: gen("afe41b4d6810a9afa967f6334b763130") },
@@ -37,6 +39,7 @@ export const GARMENTS = {
 
 export const SWATCHES = {
   midnight: { name: "Midnight blue", role: "Main colour", className: "bg-swatch-midnight" },
+  maroon: { name: "Maroon", role: "Sweater and fleece, Playgroup to Grade 6", className: "bg-swatch-maroon" },
   white: { name: "White", role: "Supporting colour", className: "bg-swatch-white" },
   black: { name: "Black", role: "Supporting colour", className: "bg-swatch-black" },
   tartan: { name: "School tartan", role: "Girls' dress, Playgroup to Grade 6", image: `${M}b4ff8749c69a65921f232c63ef7c886c_ileys-tartan-swatch.png` },
@@ -48,7 +51,11 @@ export const CATEGORIES = {
     name: "Playgroup to Grade 6",
     summary: "Formal and sports uniforms for boys and girls.",
     boys: [
-      { title: "Formal uniform", items: ["shirt", "tie", "trousers", "schoolShoes"] },
+      {
+        title: "Formal uniform",
+        note: "The maroon school sweater is worn over the white shirt and tie. The maroon hooded fleece jacket is worn over the shirt or the sweater.",
+        items: ["shirt", "tie", "sweater", "fleece", "trousers", "midnightSocks", "schoolShoes"],
+      },
       {
         title: "Sports uniform",
         note: "In hot weather, the sports T-shirt is worn instead of the jacket, with the same trousers, socks and shoes.",
@@ -58,8 +65,8 @@ export const CATEGORIES = {
     girls: [
       {
         title: "Formal uniform",
-        note: "One complete dress, not a shirt and skirt: a white bodice and collar with long white shirt sleeves and buttoned cuffs, joined to the school tartan, with the crest on the left chest, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress.",
-        items: ["dress", "dressBack", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
+        note: "One complete dress: a school tartan bodice and pleated tartan skirt joined by a maroon waistband, with a white collar, long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress. The maroon school sweater can be worn over the dress, under the veil.",
+        items: ["dress", "dressBack", "sweater", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
       {
         title: "Sports uniform",
@@ -68,9 +75,10 @@ export const CATEGORIES = {
       },
     ],
     swatches: [
+      { key: "maroon", uses: "Sweater, fleece jacket, dress waistband" },
       { key: "midnight", uses: "Tie, trousers, tracksuit, sports dress, boys' socks" },
-      { key: "white", uses: "Shirt, dress bodice, collar and sleeves, veil, girls' trousers and socks, stripes" },
-      { key: "tartan", uses: "Girls' school dress" },
+      { key: "white", uses: "Shirt, dress collar and sleeves, veil, girls' trousers and socks, sweater trim, stripes" },
+      { key: "tartan", uses: "Girls' dress bodice and skirt" },
       { key: "black", uses: "School and sports shoes" },
     ],
   },
