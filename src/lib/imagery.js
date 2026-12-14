@@ -7,13 +7,13 @@ const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 export const ILLUSTRATIVE = {
   library: M + "b65a7c682570d30ca83d054422b35f51_generated_image.png", // Grade 5, cold-weather sweaters
   lab: M + "f669239ce4e4a37fcbb0226d6d4a78e5_generated_image.png", // Grade 5
-  classroom: M + "ecdf624489c8ef16489b58d57a307bfd_generated_image.png", // Grade 3
+  classroom: M + "a1022446cdc45abc672a70e1f488d2d0_generated_image.png", // Grade 3, striped midnight-blue ties
   quran: M + "4eeedc67792891a1f1bd9a8784d751bc_generated_image.png",
-  madrasa: M + "c1eab45f233430d599c94537a64e7bc8_generated_image.png", // Grade 4
-  ict: M + "2ab7949a20e22a5deb5b35f4a2c23611_generated_image.png", // Grade 5
+  madrasa: M + "10c5aa5d97333beeee9fb632fe685c7d_generated_image.png", // Grade 4, striped midnight-blue ties
+  ict: M + "e11ca1d7aa8802e69656dbf20c0906dd_generated_image.png", // Grade 5, striped midnight-blue ties
   swim: M + "4f642d8cedfc555640b2f47cae07da08_generated_image.png",
-  skate: M + "7a3ea1d39e0298fcd9f97cddf7fa60c6_generated_image.png", // Thursday sportswear
-  football: M + "30908d9718861ce3b8b9c21a9a1b2630_generated_image.png", // Thursday sportswear
+  skate: M + "8539bd2aa3795c42ff60adf9d5f243f2_generated_image.png", // Girls' sportswear: striped skirt over tracksuit trousers
+  football: M + "c8c1fe32809326d4fe3f8cf31a98e3d6_ileys-football-midnight-tracksuit.png", // Midnight-blue tracksuit, official back branding
   arrival: M + "f40de8b7d9acfade62fc8a346cd6609d_generated_image.png", // Grade 1
 };
 
