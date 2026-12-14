@@ -47,6 +47,16 @@ export default {
   				DEFAULT: 'hsl(var(--navy))',
   				foreground: 'hsl(var(--navy-foreground))'
   			},
+  			c: {
+  				navy: 'hsl(var(--c-navy))',
+  				red: 'hsl(var(--c-red))',
+  				gold: 'hsl(var(--c-gold))',
+  				paper: 'hsl(var(--c-paper))',
+  				surface: 'hsl(var(--c-surface))',
+  				ink: 'hsl(var(--c-ink))',
+  				muted: 'hsl(var(--c-muted))',
+  				line: 'hsl(var(--c-line))'
+  			},
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
@@ -72,7 +82,11 @@ export default {
   			heading: ['var(--font-heading)'],
   			body: ['var(--font-body)'],
   			display: ['var(--font-display)'],
-  			mono: ['var(--font-mono)']
+  			mono: ['var(--font-mono)'],
+  			'c-head': ['var(--c-font-head)'],
+  			'c-body': ['var(--c-font-body)'],
+  			'c-accent': ['var(--c-font-accent)'],
+  			'c-arabic': ['var(--c-font-arabic)']
   		},
   		keyframes: {
   			'accordion-down': {

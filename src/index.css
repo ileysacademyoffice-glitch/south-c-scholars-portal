@@ -104,3 +104,77 @@
     @apply py-20 md:py-28;
   }
 }
+
+/* Design concept previews (temporary, for the owner's approval) */
+@layer base {
+  .concept-board {
+    --c-navy: 240 6% 10%;
+    --c-red: 354 69% 38%;
+    --c-gold: 40 47% 56%;
+    --c-paper: 240 5% 96%;
+    --c-surface: 0 0% 100%;
+    --c-ink: 240 6% 10%;
+    --c-muted: 240 4% 42%;
+    --c-line: 240 6% 88%;
+    --c-font-head: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --c-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --c-font-accent: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --c-font-arabic: 'Amiri', serif;
+  }
+  .concept-a {
+    --c-navy: 221 61% 15%;
+    --c-red: 354 69% 38%;
+    --c-gold: 40 47% 56%;
+    --c-paper: 41 55% 96%;
+    --c-surface: 0 0% 100%;
+    --c-ink: 224 37% 16%;
+    --c-muted: 224 12% 41%;
+    --c-line: 40 35% 85%;
+    --c-font-head: 'Cormorant Garamond', Georgia, serif;
+    --c-font-body: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif;
+    --c-font-accent: 'Cormorant Garamond', Georgia, serif;
+    --c-font-arabic: 'Amiri', serif;
+  }
+  .concept-b {
+    --c-navy: 223 72% 17%;
+    --c-red: 353 74% 42%;
+    --c-gold: 41 63% 54%;
+    --c-paper: 0 0% 100%;
+    --c-surface: 220 28% 96%;
+    --c-ink: 226 55% 12%;
+    --c-muted: 222 18% 40%;
+    --c-line: 219 26% 89%;
+    --c-font-head: 'Archivo', 'Arial Narrow', sans-serif;
+    --c-font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --c-font-accent: 'Archivo', 'Arial Narrow', sans-serif;
+    --c-font-arabic: 'Amiri', serif;
+  }
+  .concept-c {
+    --c-navy: 227 55% 24%;
+    --c-red: 351 65% 43%;
+    --c-gold: 41 61% 52%;
+    --c-paper: 0 0% 100%;
+    --c-surface: 38 31% 95%;
+    --c-ink: 228 45% 17%;
+    --c-muted: 227 12% 42%;
+    --c-line: 36 21% 88%;
+    --c-font-head: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    --c-font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --c-font-accent: 'Instrument Serif', Georgia, serif;
+    --c-font-arabic: 'Amiri', serif;
+  }
+  .concept-board, .concept-a, .concept-b, .concept-c {
+    font-family: var(--c-font-body);
+    color: hsl(var(--c-ink));
+    background-color: hsl(var(--c-paper));
+  }
+}
+
+@layer utilities {
+  .c-condensed {
+    font-stretch: 80%;
+  }
+  .c-diagonal {
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
