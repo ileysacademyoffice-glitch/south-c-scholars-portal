@@ -1,8 +1,10 @@
 // Official ILEYS Academy uniform catalogue. Two designs: Category A (Playgroup to Grade 6)
 // and Category B (Grade 7 and above). Every class in a category shares the same garments;
-// only the age and size labels change. Garment images are illustrative product renders
-// (clothing only, no people) made to the school's specification; the crest on the vest and
-// coat and the jacket-back branding are the genuine school logo, composited in.
+// only the age and size labels change, except that Playgroup and PP1 girls get a smaller cut
+// of the same dress (see `swap` on those grades). Garment images are illustrative product
+// renders (clothing only, no people) made to the school's specification; the crest on the
+// vest, coat and girls' dress and the jacket-back branding are the genuine school logo,
+// composited in. Every girls' dress has a plain front and a concealed back zip.
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 const gen = (id) => `${M}${id}_generated_image.png`;
 
@@ -11,9 +13,13 @@ export const GARMENTS = {
   tie: { name: "School tie", note: "Midnight blue, fine white stripes", src: gen("fa8b15d5fcb1ba3c9cd363d1c3151411") },
   trousers: { name: "School trousers", note: "Midnight blue", src: gen("387a7accdddf3c70f5d26bdb678a1055") },
   schoolShoes: { name: "School shoes", note: "Plain black", src: gen("7cbfe6218fe8b1abde4a3f23817c513f") },
-  dress: { name: "School dress", note: "Long sleeves, matching front zip", src: `${M}86a003213637e7fb662a91e41f4b034e_ileys-girls-dress-playgroup-grade6.png` },
-  collarDress: { name: "School dress", note: "White collar, matching front zip", src: gen("40d42df8471e8b67d6c4c0f5432ca4c7") },
-  hijab: { name: "School hijab", note: "White", src: gen("afe41b4d6810a9afa967f6334b763130") },
+  dress: { name: "School dress", tag: "Front", note: "White bodice and collar, school tartan", src: `${M}906ee05354f1897b136a81218ef6d06c_ileys-girls-dress-front.png` },
+  dressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("69bb5e21c25b868956202f2c7617886e") },
+  dressEarly: { name: "School dress", tag: "Front", note: "Same design, cut for the youngest girls", src: `${M}6d5eeb071789f7970cee6c3e6f16237c_ileys-girls-dress-front-early.png` },
+  dressEarlyBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("d17dcf1bab480b153b7ef8a0aa7a5344") },
+  collarDress: { name: "School dress", tag: "Front", note: "White collar, plain front", src: `${M}6716b4bc1ff01a8426c0b41f056b6f15_ileys-girls-dress-b-front.png` },
+  collarDressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("df5707804c0b449ef7964e4423450f69") },
+  hijab: { name: "School veil", note: "White, covers the hair, shoulders and chest", src: gen("afe41b4d6810a9afa967f6334b763130") },
   whiteTrousers: { name: "Trousers", note: "White, worn under the dress", src: gen("86c94015e87b5d257534adac5d75c8ad") },
   whiteSocks: { name: "Socks", note: "White", src: gen("523036ec28cf0cdeac64a439758d132a") },
   midnightSocks: { name: "Socks", note: "Midnight blue", src: gen("6c2b87adc01f5fdd7ba4cdedb4540443") },
@@ -22,7 +28,8 @@ export const GARMENTS = {
   jacketBack: { name: "Tracksuit jacket", tag: "Back", note: "School branding in white", src: `${M}5d33c27f625fd1732107e1b9162ee261_ileys-tracksuit-jacket-back.png` },
   trackTrousers: { name: "Tracksuit trousers", note: "Two white side stripes", src: gen("942d5a759e8d9928611e77631564737b") },
   tshirt: { name: "Sports T-shirt", tag: "Hot weather", note: "Breathable, worn instead of the jacket", src: gen("2e61e6f1ace6aa52cfebc02804efe8cb") },
-  sportsDress: { name: "Sports dress", note: "Two white stripes on sleeves and sides", src: gen("515f619de4c472402d39f759443c3ffd") },
+  sportsDress: { name: "Sports dress", tag: "Front", note: "Two white stripes, plain front", src: gen("8f0ab9710afa711e98f3afebc82f9952") },
+  sportsDressBack: { name: "Sports dress", tag: "Back", note: "Concealed zip, lower back to collar", src: gen("729719124481fff8a61b098b4087daaf") },
   vest: { name: "School vest", note: "With the school crest", src: `${M}42bcdf21192807c1670c31e2c8679352_ileys-school-vest.png` },
   coat: { name: "Hooded school coat", note: "Heavy and warm, with the crest", src: `${M}b3b29a51ae2a363e86408a96a36b9ba8_ileys-hooded-coat.png` },
 };
@@ -31,6 +38,7 @@ export const SWATCHES = {
   midnight: { name: "Midnight blue", role: "Main colour", className: "bg-swatch-midnight" },
   white: { name: "White", role: "Supporting colour", className: "bg-swatch-white" },
   black: { name: "Black", role: "Supporting colour", className: "bg-swatch-black" },
+  tartan: { name: "School tartan", role: "Girls' dress, Playgroup to Grade 6", image: `${M}b4ff8749c69a65921f232c63ef7c886c_ileys-tartan-swatch.png` },
 };
 
 export const CATEGORIES = {
@@ -49,18 +57,19 @@ export const CATEGORIES = {
     girls: [
       {
         title: "Formal uniform",
-        note: "No skirt. The dress is worn over white trousers, with the white hijab over the dress.",
-        items: ["dress", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
+        note: "One complete dress, not a shirt and skirt: a white bodice and collar joined to the school tartan, with the crest on the left chest, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress.",
+        items: ["dress", "dressBack", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
       {
         title: "Sports uniform",
-        note: "No separate skirt. The sports dress flares like a skirt and is worn over the striped trousers, with the white hijab.",
-        items: ["hijab", "sportsDress", "trackTrousers", "whiteSocks", "sportsShoes"],
+        note: "No separate skirt. The sports dress flares like a skirt, closes with a concealed back zip and is worn over the striped trousers, with the white school veil.",
+        items: ["hijab", "sportsDress", "sportsDressBack", "trackTrousers", "whiteSocks", "sportsShoes"],
       },
     ],
     swatches: [
-      { key: "midnight", uses: "Tie, trousers, dresses, tracksuit, boys' socks" },
-      { key: "white", uses: "Shirt, hijab, girls' trousers and socks, stripes" },
+      { key: "midnight", uses: "Tie, trousers, tracksuit, sports dress, boys' socks" },
+      { key: "white", uses: "Shirt, dress bodice and collar, veil, girls' trousers and socks, stripes" },
+      { key: "tartan", uses: "Girls' school dress" },
       { key: "black", uses: "School and sports shoes" },
     ],
   },
@@ -76,13 +85,13 @@ export const CATEGORIES = {
     girls: [
       {
         title: "School uniform",
-        note: "No skirt. The dress with its white collar is worn over white trousers, with the white hijab over the dress.",
-        items: ["collarDress", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
+        note: "No skirt. The dress has a white collar, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress.",
+        items: ["collarDress", "collarDressBack", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
     ],
     swatches: [
       { key: "midnight", uses: "Vest, hooded coat, trousers, dress, boys' socks" },
-      { key: "white", uses: "Hijab, dress collar, girls' trousers and socks" },
+      { key: "white", uses: "Veil, dress collar, girls' trousers and socks" },
       { key: "black", uses: "School shoes" },
     ],
   },
@@ -90,8 +99,8 @@ export const CATEGORIES = {
 
 // Approximate ages are a guide, not a requirement.
 export const GRADES = [
-  { id: "playgroup", label: "Playgroup", age: "3–4", category: "A" },
-  { id: "pp1", label: "PP1", age: "4–5", category: "A" },
+  { id: "playgroup", label: "Playgroup", age: "3–4", category: "A", swap: { dress: "dressEarly", dressBack: "dressEarlyBack" } },
+  { id: "pp1", label: "PP1", age: "4–5", category: "A", swap: { dress: "dressEarly", dressBack: "dressEarlyBack" } },
   { id: "pp2", label: "PP2", age: "5–6", category: "A" },
   { id: "grade-1", label: "Grade 1", age: "6–7", category: "A" },
   { id: "grade-2", label: "Grade 2", age: "7–8", category: "A" },
