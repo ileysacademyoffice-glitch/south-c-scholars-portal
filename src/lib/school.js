@@ -11,7 +11,7 @@ export const SCHOOL = {
     { label: "Primary", display: "+254 716 888 115", tel: "+254716888115" },
     { label: "Alternative", display: "+254 110 666 412", tel: "+254110666412" },
   ],
-  whatsapp: "254716888115",
+  whatsapp: "254110666412",
   email: "ileysacademy.office@gmail.com",
   officeHours: "Monday to Friday, 8:00 AM – 4:00 PM",
   schoolHours: "Monday to Friday, reporting 6:30 AM, dismissal 4:00 PM",
