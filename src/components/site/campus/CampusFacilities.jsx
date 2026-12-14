@@ -1,14 +1,16 @@
 import { BookOpen, FlaskConical, Library, Monitor, Trophy } from "lucide-react";
 import Eyebrow from "@/components/site/Eyebrow";
 import Photo from "@/components/site/Photo";
+import FacilityCard from "@/components/site/campus/FacilityCard";
+import { ILLUSTRATIVE } from "@/lib/imagery";
 import { ASSETS } from "@/lib/school";
 
 const FACILITIES = [
-  [BookOpen, "Classrooms", "Learning spaces supported by teaching and learning materials."],
-  [Monitor, "ICT Laboratory", "Computer and information technology learning."],
-  [FlaskConical, "Science Laboratory", "A dedicated space for practical science and experiments."],
-  [Library, "Library & Reading Resources", "Supporting reading, independent learning and research."],
-  [Trophy, "Playground & Sports", "Space for physical education, sports and recreation."],
+  { icon: BookOpen, title: "Classrooms", text: "Learning spaces supported by teaching and learning materials." },
+  { icon: Monitor, title: "ICT Laboratory", text: "Computer and information technology learning.", photo: ILLUSTRATIVE.ict, alt: "Illustration of pupils learning on computers in an ICT lab" },
+  { icon: FlaskConical, title: "Science Laboratory", text: "A dedicated space for practical science and experiments.", photo: ILLUSTRATIVE.lab, alt: "Illustration of pupils using a microscope in a science lab" },
+  { icon: Library, title: "Library & Reading Resources", text: "Supporting reading, independent learning and research." },
+  { icon: Trophy, title: "Playground & Sports", text: "Space for physical education, sports and recreation." },
 ];
 const ICON = ["bg-navy text-navy-foreground", "bg-accent text-accent-foreground", "bg-primary text-primary-foreground"];
 
@@ -18,14 +20,8 @@ export default function CampusFacilities() {
       <Eyebrow>Facilities</Eyebrow>
       <h2 className="mt-2 font-heading text-[clamp(1.9rem,4vw,3.25rem)] font-semibold leading-[1.08] text-navy">Where learning happens</h2>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {FACILITIES.map(([Icon, t, d], i) => (
-          <div key={t} className="rounded-3xl bg-secondary p-6">
-            <span className={`flex h-11 w-11 items-center justify-center rounded-2xl ${ICON[i % 3]}`}>
-              <Icon className="h-5 w-5" />
-            </span>
-            <h3 className="mt-5 font-heading text-lg font-semibold text-navy">{t}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
-          </div>
+        {FACILITIES.map((f, i) => (
+          <FacilityCard key={f.title} {...f} iconClass={ICON[i % 3]} />
         ))}
         <figure className="relative min-h-[220px] overflow-hidden rounded-3xl">
           <Photo src={ASSETS.bus} alt="ILEYS Academy school bus" fill />
