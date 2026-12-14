@@ -3,6 +3,7 @@ import { BookOpen, Moon, ShieldCheck, Users, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Image } from "@/components/ui/image";
 import CtaBand from "@/components/site/CtaBand";
+import DayStory from "@/components/site/DayStory";
 import Eyebrow from "@/components/site/Eyebrow";
 import QuickLinks from "@/components/site/QuickLinks";
 import Reveal from "@/components/site/Reveal";
@@ -156,6 +157,8 @@ function Home() {
           </ul>
         </div>
       </section>
+
+      <DayStory />
 
       <section className="bg-secondary/70">
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
