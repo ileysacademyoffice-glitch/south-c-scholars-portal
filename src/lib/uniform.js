@@ -4,7 +4,7 @@
 // of the same dress (see `swap` on those grades). Garment images are illustrative product
 // renders (clothing only, no people) made to the school's specification; Category A's formal
 // uniform follows photos of the real uniform. The crest on the sweater, fleece, vest and coat
-// and the jacket-back branding are the genuine school logo, composited in. Every girls' school
+// and the white logo on the tracksuit jacket's chest and back are the genuine school logo, composited in. Every girls' school
 // dress has long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip.
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 const gen = (id) => `${M}${id}_generated_image.png`;
@@ -27,12 +27,11 @@ export const GARMENTS = {
   whiteSocks: { name: "Socks", note: "White", src: gen("523036ec28cf0cdeac64a439758d132a") },
   midnightSocks: { name: "Socks", note: "Midnight blue", src: gen("6c2b87adc01f5fdd7ba4cdedb4540443") },
   sportsShoes: { name: "Sports shoes", note: "Black", src: gen("e2d2e9fc266b54eb02d0a9dbd84b433a") },
-  jacketFront: { name: "Tracksuit jacket", tag: "Front", note: "Full zip, band collar", src: gen("31570491d777543330a6871b48206e3d") },
+  jacketFront: { name: "Tracksuit jacket", tag: "Front", note: "Full zip, white school logo on the left chest", src: `${M}7c7b3eadd490994159b35243d58e600c_ileys-tracksuit-jacket-front.png` },
   jacketBack: { name: "Tracksuit jacket", tag: "Back", note: "School branding in white", src: `${M}5d33c27f625fd1732107e1b9162ee261_ileys-tracksuit-jacket-back.png` },
   trackTrousers: { name: "Tracksuit trousers", note: "Two white side stripes", src: gen("942d5a759e8d9928611e77631564737b") },
   tshirt: { name: "Sports T-shirt", tag: "Hot weather", note: "Breathable, worn instead of the jacket", src: gen("2e61e6f1ace6aa52cfebc02804efe8cb") },
-  sportsDress: { name: "Sports dress", tag: "Front", note: "Two white stripes, plain front", src: gen("8f0ab9710afa711e98f3afebc82f9952") },
-  sportsDressBack: { name: "Sports dress", tag: "Back", note: "Concealed zip, lower back to collar", src: gen("729719124481fff8a61b098b4087daaf") },
+  sportsSkirt: { name: "Sports skirt", note: "White piping on the hem and side slits", src: gen("fa9873cf90afcb72df993cee39700fe6") },
   vest: { name: "School vest", note: "With the school crest", src: `${M}42bcdf21192807c1670c31e2c8679352_ileys-school-vest.png` },
   coat: { name: "Hooded school coat", note: "Heavy and warm, with the crest", src: `${M}b3b29a51ae2a363e86408a96a36b9ba8_ileys-hooded-coat.png` },
 };
@@ -70,14 +69,14 @@ export const CATEGORIES = {
       },
       {
         title: "Sports uniform",
-        note: "No separate skirt. The sports dress flares like a skirt, closes with a concealed back zip and is worn over the striped trousers, with the white school veil.",
-        items: ["hijab", "sportsDress", "sportsDressBack", "trackTrousers", "whiteSocks", "sportsShoes"],
+        note: "The same tracksuit as the boys, with the school logo in white on the chest and back of the jacket. The sports skirt is worn over the striped trousers, with the white school veil. In hot weather, the sports T-shirt is worn instead of the jacket.",
+        items: ["hijab", "jacketFront", "jacketBack", "tshirt", "sportsSkirt", "trackTrousers", "whiteSocks", "sportsShoes"],
       },
     ],
     swatches: [
       { key: "maroon", uses: "Sweater, fleece jacket, dress waistband" },
-      { key: "midnight", uses: "Tie, trousers, tracksuit, sports dress, boys' socks" },
-      { key: "white", uses: "Shirt, dress collar and sleeves, veil, girls' trousers and socks, sweater trim, stripes" },
+      { key: "midnight", uses: "Tie, trousers, tracksuit, sports skirt, boys' socks" },
+      { key: "white", uses: "Shirt, dress collar and sleeves, veil, girls' trousers and socks, sweater trim, stripes, skirt piping, tracksuit logo" },
       { key: "tartan", uses: "Girls' dress bodice and skirt" },
       { key: "black", uses: "School and sports shoes" },
     ],

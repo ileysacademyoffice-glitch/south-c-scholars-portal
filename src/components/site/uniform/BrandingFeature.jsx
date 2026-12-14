@@ -29,7 +29,7 @@ export default function BrandingFeature() {
             tone="light"
             eyebrow="Official branding"
             title="The back of the tracksuit jacket"
-            intro="Printed in white on midnight blue, using the genuine ILEYS Academy logo."
+            intro="Printed in white on midnight blue, using the genuine ILEYS Academy logo. The same white logo sits on the left chest."
           />
           <dl className="mt-8 space-y-3">
             {PARTS.map(([label, value]) => (
