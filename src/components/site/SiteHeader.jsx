@@ -22,12 +22,12 @@ export default function SiteHeader() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 rounded-full border border-border bg-secondary p-1 lg:flex">
+          <nav className="hidden items-center gap-0.5 rounded-full border border-border bg-secondary p-1 lg:flex xl:gap-1">
             {NAV.map((n) => (
               <Link
                 key={n.to}
                 to={n.to}
-                className="rounded-full px-3.5 py-2 text-sm font-medium transition-colors"
+                className="rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3.5"
                 activeProps={{ className: "bg-background text-navy shadow-sm" }}
                 inactiveProps={{ className: "text-foreground/75 hover:bg-background/70 hover:text-navy" }}
               >

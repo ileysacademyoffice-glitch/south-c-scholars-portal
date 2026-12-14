@@ -47,6 +47,11 @@ export default {
           DEFAULT: 'hsl(var(--navy))',
           foreground: 'hsl(var(--navy-foreground))'
         },
+        swatch: {
+          midnight: 'hsl(var(--swatch-midnight))',
+          white: 'hsl(var(--swatch-white))',
+          black: 'hsl(var(--swatch-black))'
+        },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

@@ -46,6 +46,7 @@ export const NAV = [
   { to: "/about", label: "About" },
   { to: "/academics", label: "Academics" },
   { to: "/admissions", label: "Admissions" },
+  { to: "/uniform", label: "Uniform" },
   { to: "/campus-life", label: "Campus Life" },
   { to: "/news", label: "News" },
   { to: "/contact", label: "Contact" },
