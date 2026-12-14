@@ -4,7 +4,7 @@ import { NAV, SCHOOL } from "@/lib/school";
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="bg-navy text-navy-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
         <div>
           <p className="font-heading text-xl">{SCHOOL.name}</p>
@@ -24,7 +24,7 @@ export default function SiteFooter() {
           <Link to="/privacy" className="opacity-80 hover:opacity-100">Privacy Policy</Link>
         </div>
       </div>
-      <div className="border-t border-primary-foreground/15 py-5 text-center text-xs opacity-70">
+      <div className="border-t border-navy-foreground/15 py-5 text-center text-xs opacity-70">
         © {new Date().getUTCFullYear()} {SCHOOL.name}, South C, Nairobi
       </div>
     </footer>

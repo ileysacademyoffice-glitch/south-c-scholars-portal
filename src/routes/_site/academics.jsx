@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_site/academics")({
 
 const CBC = ["English", "Kiswahili", "Mathematics", "Science and Technology", "Social Studies", "Environmental Activities (where applicable)", "Creative Arts", "Agriculture and other CBC learning areas", "Physical and Health Education"];
 const ISLAMIC = [
-  ["Qur'an", "Reading, recitation, memorisation and understanding."],
+  ["Qur'an & Hifdh", "Reading, recitation, memorisation (Hifdh) and understanding."],
   ["Tajweed", "The rules of correct Qur'anic pronunciation and recitation."],
   ["Arabic Language", "Reading, writing, grammar, vocabulary and comprehension."],
   ["Tawheed (Aqeedah)", "Islamic beliefs and the foundations of faith."],
@@ -28,7 +28,7 @@ function Academics() {
         <div className="rounded-3xl border border-border bg-card p-8 md:p-10">
           <p className="text-xs uppercase tracking-[0.2em] text-accent">Pillar one</p>
           <h2 className="mt-3 text-3xl">Competency-Based Curriculum (CBC)</h2>
-          <p className="mt-4 text-muted-foreground">The prescribed learning areas for each level, from Play Group to Grade 8.</p>
+          <p className="mt-4 text-muted-foreground">The prescribed learning areas for each level, from Play Group, PP1 and PP2 through Grade 1 to Grade 8. Learners study in English, Kiswahili and Arabic.</p>
           <ul className="mt-6 space-y-2.5">{CBC.map((s) => <li key={s} className="flex gap-3 border-b border-border/60 pb-2.5"><span className="text-accent">◆</span>{s}</li>)}</ul>
         </div>
         <div className="rounded-3xl bg-primary p-8 text-primary-foreground md:p-10">

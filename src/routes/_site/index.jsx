@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Moon, ShieldCheck, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import CtaBand from "@/components/site/CtaBand";
-import { SCHOOL } from "@/lib/school";
+import { Image } from "@/components/ui/image";
+import { ASSETS, SCHOOL } from "@/lib/school";
 
 export const Route = createFileRoute("/_site/")({
   head: () => ({
@@ -27,7 +28,7 @@ function Home() {
       <section className="pattern-geo relative overflow-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[1.2fr_1fr] md:py-28">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">South C, Nairobi · Play Group to Grade 8</p>
+            <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">South C, Nairobi · Established 2024 · Play Group to Grade 8</p>
             <h1 className="mt-5 text-5xl font-medium leading-[1.05] md:text-6xl">{SCHOOL.motto}</h1>
             <p className="mt-6 max-w-lg text-lg text-muted-foreground">An integrated school combining the Kenyan Competency-Based Curriculum with a structured Islamic education, nurturing learners who are knowledgeable, disciplined and of good character.</p>
             <div className="mt-9 flex flex-wrap gap-3">
@@ -35,12 +36,12 @@ function Home() {
               <Button asChild size="lg" variant="outline" className="rounded-full px-7"><Link to="/enquire" search={{ type: "visit" }}>Book a School Visit</Link></Button>
             </div>
           </div>
-          <div className="relative rounded-[2rem] bg-primary p-10 text-primary-foreground shadow-xl">
-            <p className="text-xs uppercase tracking-[0.2em] opacity-70">Our Vision</p>
-            <p className="mt-3 font-heading text-2xl leading-snug">{SCHOOL.vision}</p>
-            <div className="my-8 h-px bg-primary-foreground/20" />
-            <p className="text-xs uppercase tracking-[0.2em] opacity-70">Our Mission</p>
-            <p className="mt-3 font-heading text-2xl leading-snug">{SCHOOL.mission}</p>
+          <div className="relative">
+            <Image src={ASSETS.campus} alt="ILEYS Academy campus in Akiba 2 Estate, South C" className="aspect-[4/3] w-full rounded-[2rem] shadow-xl" />
+            <div className="absolute -bottom-8 left-6 right-6 rounded-2xl bg-navy p-6 text-navy-foreground shadow-lg">
+              <p className="text-xs uppercase tracking-[0.2em] opacity-70">Our Vision</p>
+              <p className="mt-2 font-heading text-lg leading-snug">{SCHOOL.vision}</p>
+            </div>
           </div>
         </div>
       </section>

@@ -16,7 +16,24 @@ export const SCHOOL = {
   officeHours: "Monday to Friday, 8:00 AM – 4:00 PM",
   schoolHours: "Monday to Friday, reporting 6:30 AM, dismissal 4:00 PM",
   mapQuery: "Masjid Noor, South C, Nairobi",
+  established: 2024,
 };
+
+const F = "https://base44.app/api/apps/6b1f9ca238d4f4f060edd905/files/mp/public/6b1f9ca238d4f4f060edd905/";
+export const ASSETS = {
+  logo: F + "be0b3b1081128202de3615db35363782_logo.jpeg",
+  campus: F + "6c27b597ed9322d28ce6f0984ac38353_campus.jpeg",
+  bus: F + "190cc70d97752f35b4905fe3bc3d1d87_bus.jpeg",
+  corridor: F + "d51159d43879bbe60498f628bc340572_corridor.jpeg",
+  director: F + "340b9c03e5a0acb4e097a1af6b1fb0c8_director.jpeg",
+  principal: F + "9bbe2435d2c2000380c07b56614f78a8_principal.jpeg",
+  brochure: F + "5836cb8b2f5bacc1503045a72ec36ac2_ILEYS_Academy_Brochure_2026.pdf",
+};
+
+export const LEADERS = [
+  { name: "Dr Ilyas Sheikh", role: "Director", photo: ASSETS.director },
+  { name: "Mr Evans Mwembe", role: "Principal", photo: ASSETS.principal },
+];
 
 export const waLink = (text = "Assalamu alaikum, I would like to enquire about admission at ILEYS Academy.") =>
   `https://wa.me/${SCHOOL.whatsapp}?text=${encodeURIComponent(text)}`;

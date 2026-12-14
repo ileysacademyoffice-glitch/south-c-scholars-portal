@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { NAV, SCHOOL } from "@/lib/school";
+import { ASSETS, NAV, SCHOOL } from "@/lib/school";
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -10,7 +10,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <Link to="/" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary font-heading text-primary-foreground">I</span>
+          <img src={ASSETS.logo} alt="ILEYS Academy crest" className="h-11 w-11 rounded-full object-cover" />
           <span className="leading-tight">
             <span className="block font-heading text-base font-semibold">{SCHOOL.short}</span>
             <span className="block text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Integrated School</span>

@@ -2,6 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import PageHero from "@/components/site/PageHero";
 import CtaBand from "@/components/site/CtaBand";
 import FeeTable from "@/components/site/FeeTable";
+import { Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ASSETS } from "@/lib/school";
 
 export const Route = createFileRoute("/_site/fees")({
   head: () => ({ meta: [{ title: "2026 School Fees | ILEYS Academy, South C Nairobi" }, { name: "description", content: "ILEYS Academy 2026 fee structure: free admission for Play Group to PP2, termly tuition from KSh 30,000, and optional school meals." }] }),
@@ -25,6 +28,9 @@ function Fees() {
           </div>
           <p className="mt-4 text-sm text-muted-foreground">Estimates assume about 20 school days per month and 60 per term; actual amounts depend on the school calendar.</p>
         </div>
+        <Button asChild size="lg" variant="outline" className="w-fit rounded-full lg:col-span-2">
+          <a href={ASSETS.brochure} target="_blank" rel="noreferrer"><Download className="mr-2 h-4 w-4" />Download the official 2026 brochure (PDF)</a>
+        </Button>
         <ul className="space-y-1 text-sm text-muted-foreground lg:col-span-2">
           <li>• School transport is charged separately.</li>
           <li>• Admission is open throughout the year, subject to available vacancies.</li>

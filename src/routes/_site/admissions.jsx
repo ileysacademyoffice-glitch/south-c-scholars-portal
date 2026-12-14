@@ -33,7 +33,14 @@ function Admissions() {
           <Button asChild size="lg" className="rounded-full"><Link to="/fees">View 2026 School Fees</Link></Button>
           <Button asChild size="lg" variant="outline" className="rounded-full"><Link to="/enquire">Enquire About Admission</Link></Button>
         </div>
-        <p className="mt-8 max-w-2xl text-sm text-muted-foreground">For specific admission requirements and documents needed, please contact the school office, which will confirm the current details.</p>
+        <div className="mt-12 rounded-2xl border border-border bg-secondary/50 p-7">
+          <h2 className="text-2xl">Admission requirements</h2>
+          <ul className="mt-4 space-y-2">
+            <li>• Birth certificate or birth notification</li>
+            <li>• Previous school report, where applicable</li>
+            <li>• Transfer or leaving certificate, where applicable</li>
+          </ul>
+        </div>
       </section>
       <CtaBand />
     </>
