@@ -1,18 +1,20 @@
 // AI-generated illustrative photography for subjects the school has not photographed
 // yet. Always rendered through <Photo illustrative>, which labels it "Illustrative
 // image"; never captioned as ILEYS Academy's campus, learners or staff.
+// Pupils follow the official uniform guide: Somali learners only, in the uniform and at
+// the age of their grade, shown at their activity rather than as portraits.
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 export const ILLUSTRATIVE = {
-  library: M + "cfb6d4a059136175d2402a37730b8b9a_generated_image.png",
-  lab: M + "d72432faedf208ad133b6e23add9c8a5_generated_image.png",
-  classroom: M + "33b92cdff8b97b9a799a5caf5b33e445_generated_image.png",
+  library: M + "b65a7c682570d30ca83d054422b35f51_generated_image.png", // Grade 5, cold-weather sweaters
+  lab: M + "f669239ce4e4a37fcbb0226d6d4a78e5_generated_image.png", // Grade 5
+  classroom: M + "ecdf624489c8ef16489b58d57a307bfd_generated_image.png", // Grade 3
   quran: M + "4eeedc67792891a1f1bd9a8784d751bc_generated_image.png",
-  madrasa: M + "5abb1b776c119ce2bd0765ed05e6fb00_generated_image.png",
-  ict: M + "c67e3e930f542aea3369f1c6df1c4b8a_generated_image.png",
-  swim: M + "367a78660f36ea6033239305c4abb423_generated_image.png",
-  skate: M + "3ed4b9f5b33a9ab0c8be386c8ce46612_generated_image.png",
-  football: M + "950fd3e1090f5593add68077ba132566_generated_image.png",
-  arrival: M + "c3fb484a69ee2d3a17bef672a01ac7aa_generated_image.png",
+  madrasa: M + "c1eab45f233430d599c94537a64e7bc8_generated_image.png", // Grade 4
+  ict: M + "2ab7949a20e22a5deb5b35f4a2c23611_generated_image.png", // Grade 5
+  swim: M + "4f642d8cedfc555640b2f47cae07da08_generated_image.png",
+  skate: M + "7a3ea1d39e0298fcd9f97cddf7fa60c6_generated_image.png", // Thursday sportswear
+  football: M + "30908d9718861ce3b8b9c21a9a1b2630_generated_image.png", // Thursday sportswear
+  arrival: M + "f40de8b7d9acfade62fc8a346cd6609d_generated_image.png", // Grade 1
 };
 
 // The school's strongest photos of learners. They are looked up among the published
