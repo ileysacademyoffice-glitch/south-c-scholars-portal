@@ -23,7 +23,7 @@ function Privacy() {
     <>
       <PageHero eyebrow="Privacy Policy" title="Protect the child first" intro="Seek permission before publication, and respect every parent's decision." />
       <section className="mx-auto max-w-3xl space-y-10 px-5 py-16">
-        {SECTIONS.map(([t, d]) => <div key={t}><h2 className="text-2xl">{t}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{d}</p></div>)}
+        {SECTIONS.map(([t, d]) => <div key={t}><h2 className="font-heading text-2xl font-semibold text-navy">{t}</h2><p className="mt-3 leading-relaxed text-muted-foreground">{d}</p></div>)}
       </section>
     </>
   );

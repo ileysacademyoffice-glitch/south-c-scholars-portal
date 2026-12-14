@@ -1,18 +1,23 @@
-import Eyebrow from "@/components/site/Eyebrow";
-import { Image } from "@/components/ui/image";
+import Chip from "@/components/site/Chip";
+import Photo from "@/components/site/Photo";
+import { TONES } from "@/lib/tones";
 
-export default function PageHero({ eyebrow, title, intro, image, imageAlt = "", compact = false, children }) {
+const HEADING = "mt-5 font-heading text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-[1.05] text-navy";
+
+export default function PageHero({ eyebrow, title, intro, image, imageAlt = "", illustrative = false, tone = "navy", compact = false, children }) {
   if (image) {
     return (
-      <section className="relative isolate overflow-hidden">
-        <Image src={image} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/80 to-navy/25" />
-        <div className="relative mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
-          <div className="max-w-3xl">
-            {eyebrow && <Eyebrow tone="light">{eyebrow}</Eyebrow>}
-            <h1 className="mt-5 font-heading text-[clamp(2.25rem,5vw,4rem)] font-medium leading-[1.05] text-navy-foreground">{title}</h1>
-            {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-navy-foreground/80">{intro}</p>}
+      <section className="bg-background py-12 md:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-12 md:px-8">
+          <div className="md:col-span-5">
+            {eyebrow && <Chip tone={tone}>{eyebrow}</Chip>}
+            <h1 className={HEADING}>{title}</h1>
+            {intro && <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{intro}</p>}
             {children}
+          </div>
+          <div className="relative md:col-span-7">
+            <div className={`absolute -bottom-3 -right-3 h-full w-full rounded-[2rem] ${TONES[tone].block}`} />
+            <Photo src={image} alt={imageAlt} illustrative={illustrative} className="aspect-[16/10] rounded-[2rem]" />
           </div>
         </div>
       </section>
@@ -20,11 +25,11 @@ export default function PageHero({ eyebrow, title, intro, image, imageAlt = "", 
   }
 
   return (
-    <section className="border-b border-border bg-secondary/70">
+    <section className="border-b border-border bg-secondary">
       <div className={`mx-auto max-w-6xl px-5 md:px-8 ${compact ? "py-12 md:py-16" : "py-16 md:py-24"}`}>
-        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-        <h1 className="mt-4 max-w-3xl font-heading text-[clamp(2.1rem,4.5vw,3.6rem)] font-medium leading-[1.06]">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">{intro}</p>}
+        {eyebrow && <Chip tone={tone}>{eyebrow}</Chip>}
+        <h1 className={`max-w-3xl ${HEADING}`}>{title}</h1>
+        {intro && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{intro}</p>}
         {children}
       </div>
     </section>

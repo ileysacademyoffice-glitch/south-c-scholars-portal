@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_site/contact")({
   component: Contact,
 });
 
-const LABEL = "text-[11px] font-semibold uppercase tracking-[0.18em] text-accent";
+const LABEL = "text-sm font-semibold text-primary";
 const ROW = "border-b border-border py-5 last:border-0";
 
 function Contact() {
@@ -67,7 +67,7 @@ function Contact() {
             <Button asChild size="lg" className="h-12 rounded-full px-7">
               <Link to="/enquire">Send an enquiry</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-primary/30 px-6 text-primary hover:bg-primary/5 hover:text-primary">
+            <Button asChild size="lg" variant="outline" className="h-12 rounded-full px-6 text-navy hover:bg-secondary hover:text-navy">
               <a href={waLink()} target="_blank" rel="noreferrer">
                 <MessageCircle className="h-4 w-4" /> WhatsApp us
               </a>
@@ -78,7 +78,7 @@ function Contact() {
         <div className="md:col-span-7">
           <iframe
             title="Map to ILEYS Academy"
-            className="aspect-[4/3] w-full rounded border border-border [filter:grayscale(0.2)_sepia(0.1)]"
+            className="aspect-[4/3] w-full rounded-3xl border border-border"
             loading="lazy"
             src={`https://www.google.com/maps?q=${encodeURIComponent(SCHOOL.mapQuery)}&output=embed`}
           />

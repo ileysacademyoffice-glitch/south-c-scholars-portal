@@ -4,8 +4,9 @@ import CtaBand from "@/components/site/CtaBand";
 import StaffGrid from "@/components/site/StaffGrid";
 import LeadershipCards from "@/components/site/LeadershipCards";
 import Eyebrow from "@/components/site/Eyebrow";
+import Photo from "@/components/site/Photo";
 import Reveal from "@/components/site/Reveal";
-import { Image } from "@/components/ui/image";
+import { ILLUSTRATIVE } from "@/lib/imagery";
 import { listPublished } from "@/lib/server-fns";
 import { ASSETS, SCHOOL } from "@/lib/school";
 
@@ -20,6 +21,9 @@ const TRIAD = [
   ["Vision", SCHOOL.vision],
   ["Mission", SCHOOL.mission],
 ];
+const NUM = ["bg-navy text-navy-foreground", "bg-accent text-accent-foreground", "bg-primary text-primary-foreground"];
+const DOTS = ["bg-navy", "bg-primary", "bg-accent"];
+const H2 = "mt-2 font-heading text-[clamp(1.9rem,4vw,3.25rem)] font-semibold leading-[1.08] text-navy";
 
 function About() {
   const staff = Route.useLoaderData();
@@ -34,43 +38,42 @@ function About() {
       />
 
       <section className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-3">
           {TRIAD.map(([k, v], i) => (
-            <Reveal key={k} delay={i * 0.08}>
-              <div className="h-full border-t-2 border-accent/70 pt-6">
-                <p className="font-heading text-sm text-primary">0{i + 1}</p>
-                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">{k}</p>
-                <p className="mt-3 font-heading text-2xl leading-snug">{v}</p>
+            <Reveal key={k} delay={i * 0.08} className="h-full">
+              <div className="h-full rounded-3xl bg-secondary p-7">
+                <span className={`flex h-11 w-11 items-center justify-center rounded-2xl font-heading text-sm font-semibold ${NUM[i]}`}>0{i + 1}</span>
+                <p className="mt-6 text-sm font-semibold text-primary">{k}</p>
+                <p className="mt-2 font-heading text-2xl font-semibold leading-snug text-navy">{v}</p>
               </div>
             </Reveal>
           ))}
         </div>
-      </section>
-
-      <section className="px-0">
-        <Image
-          src={ASSETS.corridor}
-          alt="Learners at work in an ILEYS Academy classroom"
-          className="aspect-[4/3] w-full object-cover md:aspect-[21/9]"
+        <Photo
+          src={ILLUSTRATIVE.library}
+          alt="Illustration of pupils reading in a sunlit library"
+          illustrative
+          className="mt-12 aspect-[4/3] rounded-[2rem] md:aspect-[21/9]"
         />
       </section>
 
-      <section className="bg-secondary/70">
+      <section className="bg-secondary">
         <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
-          <div className="flex flex-col gap-6 border-b border-border pb-8 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <Eyebrow>Core values</Eyebrow>
-              <h2 className="mt-4 font-heading text-[clamp(1.9rem,4vw,3.25rem)] font-medium leading-[1.08]">Eight values, one learner</h2>
+              <h2 className={H2}>Eight values, one learner</h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               They are the language we use with learners every day, at every level of the school.
             </p>
           </div>
-          <div className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {SCHOOL.values.map((v, i) => (
-              <div key={v} className="border-t border-border pt-4">
-                <p className="font-heading text-sm text-primary">{String(i + 1).padStart(2, "0")}</p>
-                <p className="mt-2 font-heading text-2xl">{v}</p>
+              <div key={v} className="flex items-center gap-3 rounded-2xl bg-background p-5">
+                <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${DOTS[i % 3]}`} />
+                <span className="font-heading text-xl font-semibold text-navy">{v}</span>
+                <span className="ml-auto text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
               </div>
             ))}
           </div>
@@ -79,11 +82,11 @@ function About() {
 
       <section className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
         <Eyebrow>Leadership</Eyebrow>
-        <h2 className="mt-4 font-heading text-[clamp(1.9rem,4vw,3.25rem)] font-medium leading-[1.08]">The people who lead the school</h2>
+        <h2 className={H2}>The people who lead the school</h2>
         <LeadershipCards />
         {staff.length > 0 && (
           <>
-            <h2 className="mt-20 font-heading text-3xl">Our staff</h2>
+            <h2 className="mt-20 font-heading text-3xl font-semibold text-navy">Our staff</h2>
             <StaffGrid staff={staff} />
           </>
         )}

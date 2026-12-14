@@ -9,8 +9,8 @@ import { submitEnquiry } from "@/lib/server-fns";
 const TYPES = [["admission", "Admission enquiry", "Joining the school"], ["visit", "Book a school visit", "Come and see us"], ["general", "General question", "Anything else"]];
 const GRADES = ["Play Group", "PP1", "PP2", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8"];
 
-const FIELD = "mt-2 w-full border-0 border-b border-border bg-transparent px-0 py-3 text-[0.9375rem] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-primary";
-const LABEL = "text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground";
+const FIELD = "mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-[0.9375rem] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-navy focus:ring-2 focus:ring-navy/15";
+const LABEL = "text-sm font-medium text-navy";
 
 export default function EnquiryForm({ initialType }) {
   const send = useServerFn(submitEnquiry);
@@ -27,20 +27,20 @@ export default function EnquiryForm({ initialType }) {
   };
 
   if (state === "done") return (
-    <div className="rounded border border-border bg-card p-10 text-center md:p-14">
-      <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border-2 border-accent/60">
-        <CheckCircle2 className="h-7 w-7 text-primary" />
+    <div className="rounded-3xl border border-border bg-card p-10 text-center md:p-14">
+      <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/20">
+        <CheckCircle2 className="h-7 w-7 text-navy" />
       </span>
-      <h2 className="mt-6 font-heading text-[clamp(1.6rem,3vw,2.25rem)] font-medium leading-tight">Thank you, we have received your enquiry</h2>
+      <h2 className="mt-6 font-heading text-[clamp(1.6rem,3vw,2.25rem)] font-semibold leading-tight text-navy">Thank you, we have received your enquiry</h2>
       <p className="mt-3 text-muted-foreground">Our office will contact you soon, in shaa Allah.</p>
-      <Button asChild variant="outline" className="mt-8 h-12 rounded-full border-primary/30 px-6 text-primary hover:bg-primary/5 hover:text-primary">
+      <Button asChild variant="outline" className="mt-8 h-12 rounded-full px-6 text-navy hover:bg-secondary hover:text-navy">
         <Link to="/">Back to home</Link>
       </Button>
     </div>
   );
 
   return (
-    <form onSubmit={submit} className="rounded border border-border bg-card p-6 md:p-10">
+    <form onSubmit={submit} className="rounded-3xl border border-border bg-card p-6 md:p-10">
       <p className={LABEL}>What is this about?</p>
       <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
         {TYPES.map(([v, l, hint]) => (
@@ -48,10 +48,10 @@ export default function EnquiryForm({ initialType }) {
             type="button"
             key={v}
             onClick={() => setF({ ...f, type: v })}
-            className={`rounded border px-4 py-4 text-left transition-colors ${f.type === v ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:border-primary/40"}`}
+            className={`rounded-2xl border px-4 py-4 text-left transition-colors ${f.type === v ? "border-navy bg-navy text-navy-foreground" : "border-border bg-secondary/60 hover:border-navy/40"}`}
           >
             <span className="block text-[0.9375rem] font-medium">{l}</span>
-            <span className={`mt-1 block text-xs ${f.type === v ? "text-primary-foreground/75" : "text-muted-foreground"}`}>{hint}</span>
+            <span className={`mt-1 block text-xs ${f.type === v ? "text-navy-foreground/75" : "text-muted-foreground"}`}>{hint}</span>
           </button>
         ))}
       </div>
