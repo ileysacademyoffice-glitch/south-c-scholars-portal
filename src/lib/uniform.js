@@ -4,7 +4,8 @@
 // of the same dress (see `swap` on those grades). Garment images are illustrative product
 // renders (clothing only, no people) made to the school's specification; the crest on the
 // vest, coat and girls' dress and the jacket-back branding are the genuine school logo,
-// composited in. Every girls' dress has a plain front and a concealed back zip.
+// composited in. Every girls' school dress has long white shirt sleeves with buttoned cuffs,
+// and every girls' dress has a plain front and a concealed back zip.
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 const gen = (id) => `${M}${id}_generated_image.png`;
 
@@ -13,12 +14,12 @@ export const GARMENTS = {
   tie: { name: "School tie", note: "Midnight blue, fine white stripes", src: gen("fa8b15d5fcb1ba3c9cd363d1c3151411") },
   trousers: { name: "School trousers", note: "Midnight blue", src: gen("387a7accdddf3c70f5d26bdb678a1055") },
   schoolShoes: { name: "School shoes", note: "Plain black", src: gen("7cbfe6218fe8b1abde4a3f23817c513f") },
-  dress: { name: "School dress", tag: "Front", note: "White bodice and collar, school tartan", src: `${M}906ee05354f1897b136a81218ef6d06c_ileys-girls-dress-front.png` },
-  dressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("69bb5e21c25b868956202f2c7617886e") },
-  dressEarly: { name: "School dress", tag: "Front", note: "Same design, cut for the youngest girls", src: `${M}6d5eeb071789f7970cee6c3e6f16237c_ileys-girls-dress-front-early.png` },
-  dressEarlyBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("d17dcf1bab480b153b7ef8a0aa7a5344") },
-  collarDress: { name: "School dress", tag: "Front", note: "White collar, plain front", src: `${M}6716b4bc1ff01a8426c0b41f056b6f15_ileys-girls-dress-b-front.png` },
-  collarDressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("df5707804c0b449ef7964e4423450f69") },
+  dress: { name: "School dress", tag: "Front", note: "White shirt sleeves with buttoned cuffs, school tartan", src: `${M}796d72d1ea11cbc285e184624f987ad7_ileys-girls-dress-front.png` },
+  dressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: `${M}03f9a4a4ed5955dd89e096b665c18033_ileys-girls-dress-back.png` },
+  dressEarly: { name: "School dress", tag: "Front", note: "Same design, cut for the youngest girls", src: `${M}1c5b6b6c2e485b124b77ba04d6886e1f_ileys-girls-dress-front-early.png` },
+  dressEarlyBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: `${M}29a840788b7f4d5638314134bd08a77e_ileys-girls-dress-back-early.png` },
+  collarDress: { name: "School dress", tag: "Front", note: "White collar, white shirt sleeves with buttoned cuffs", src: `${M}45bf4cc5d4c5fba14b8e1a122f4bbbea_ileys-girls-dress-b-front.png` },
+  collarDressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("45546c53ebee64d7fb470c382a87752d") },
   hijab: { name: "School veil", note: "White, covers the hair, shoulders and chest", src: gen("afe41b4d6810a9afa967f6334b763130") },
   whiteTrousers: { name: "Trousers", note: "White, worn under the dress", src: gen("86c94015e87b5d257534adac5d75c8ad") },
   whiteSocks: { name: "Socks", note: "White", src: gen("523036ec28cf0cdeac64a439758d132a") },
@@ -57,7 +58,7 @@ export const CATEGORIES = {
     girls: [
       {
         title: "Formal uniform",
-        note: "One complete dress, not a shirt and skirt: a white bodice and collar joined to the school tartan, with the crest on the left chest, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress.",
+        note: "One complete dress, not a shirt and skirt: a white bodice and collar with long white shirt sleeves and buttoned cuffs, joined to the school tartan, with the crest on the left chest, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress.",
         items: ["dress", "dressBack", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
       {
@@ -68,7 +69,7 @@ export const CATEGORIES = {
     ],
     swatches: [
       { key: "midnight", uses: "Tie, trousers, tracksuit, sports dress, boys' socks" },
-      { key: "white", uses: "Shirt, dress bodice and collar, veil, girls' trousers and socks, stripes" },
+      { key: "white", uses: "Shirt, dress bodice, collar and sleeves, veil, girls' trousers and socks, stripes" },
       { key: "tartan", uses: "Girls' school dress" },
       { key: "black", uses: "School and sports shoes" },
     ],
@@ -85,13 +86,13 @@ export const CATEGORIES = {
     girls: [
       {
         title: "School uniform",
-        note: "No skirt. The dress has a white collar, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress.",
+        note: "No skirt. The midnight-blue dress has a white collar, long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress.",
         items: ["collarDress", "collarDressBack", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
     ],
     swatches: [
       { key: "midnight", uses: "Vest, hooded coat, trousers, dress, boys' socks" },
-      { key: "white", uses: "Veil, dress collar, girls' trousers and socks" },
+      { key: "white", uses: "Veil, dress collar and sleeves, girls' trousers and socks" },
       { key: "black", uses: "School shoes" },
     ],
   },
