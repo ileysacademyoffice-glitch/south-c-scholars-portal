@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Music2 } from "lucide-react";
 import { NAV, SCHOOL } from "@/lib/school";
 
 export default function SiteFooter() {
@@ -17,6 +17,7 @@ export default function SiteFooter() {
           ))}
           <a href={`mailto:${SCHOOL.email}`} className="flex gap-2 hover:underline"><Mail className="h-4 w-4" />{SCHOOL.email}</a>
           <p className="flex gap-2"><Clock className="h-4 w-4" />Office: {SCHOOL.officeHours}</p>
+          <a href="https://vm.tiktok.com/ZMDrffKob/" target="_blank" rel="noreferrer" className="flex gap-2 hover:underline"><Music2 className="h-4 w-4" />Follow us on TikTok</a>
         </div>
         <div className="grid grid-cols-2 gap-2 text-sm">
           {NAV.map((n) => <Link key={n.to} to={n.to} className="opacity-80 hover:opacity-100">{n.label}</Link>)}
