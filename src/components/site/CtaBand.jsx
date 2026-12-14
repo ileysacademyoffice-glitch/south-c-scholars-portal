@@ -1,17 +1,33 @@
 import { Link } from "@tanstack/react-router";
+import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Eyebrow from "@/components/site/Eyebrow";
 import { waLink } from "@/lib/school";
 
 export default function CtaBand() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-20">
-      <div className="rounded-3xl bg-primary px-8 py-14 text-center text-primary-foreground md:px-16">
-        <h2 className="text-3xl md:text-4xl">Begin your child's journey with us</h2>
-        <p className="mx-auto mt-4 max-w-xl opacity-85">Admission is open throughout the year, subject to available vacancies. We would be glad to welcome you.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Button asChild size="lg" className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90"><Link to="/enquire">Enquire About Admission</Link></Button>
-          <Button asChild size="lg" variant="outline" className="rounded-full border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10"><Link to="/enquire" search={{ type: "visit" }}>Book a School Visit</Link></Button>
-          <Button asChild size="lg" variant="ghost" className="rounded-full text-primary-foreground hover:bg-primary-foreground/10"><a href={waLink()} target="_blank" rel="noreferrer">WhatsApp Us</a></Button>
+    <section className="bg-navy">
+      <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr] md:items-end">
+          <div>
+            <Eyebrow tone="light">Admissions</Eyebrow>
+            <h2 className="mt-5 font-heading text-[clamp(1.9rem,4vw,3.25rem)] font-medium leading-[1.08] text-navy-foreground">
+              Begin your child's journey with us
+            </h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-navy-foreground/80">
+              Admission is open throughout the year, subject to available vacancies. We would be glad to welcome you.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 md:justify-end">
+            <Button asChild size="lg" className="h-12 rounded-full bg-background px-7 text-primary hover:bg-background/90">
+              <Link to="/enquire">Enquire about admission</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-navy-foreground/40 px-6 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground">
+              <a href={waLink()} target="_blank" rel="noreferrer">
+                <MessageCircle className="h-4 w-4" /> WhatsApp us
+              </a>
+            </Button>
+          </div>
         </div>
       </div>
     </section>
