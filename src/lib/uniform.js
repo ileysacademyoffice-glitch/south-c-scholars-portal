@@ -13,7 +13,7 @@ export const GARMENTS = {
   shirt: { name: "White school shirt", note: "Long sleeves, chest pocket", src: gen("617f16011b2763365d52833e986b1cb4") },
   tie: { name: "School tie", note: "Midnight blue, diagonal white stripes", src: gen("fa8b15d5fcb1ba3c9cd363d1c3151411") },
   sweater: { name: "School sweater", note: "Maroon V-neck, white-striped trim, school crest", src: `${M}1194ab8e402dc9dc77129c154c658fb4_ileys-school-sweater.png` },
-  fleece: { name: "Fleece jacket", note: "Maroon, hooded, full zip, school crest", src: `${M}2300ffb6528846c43a14cc9502667173_ileys-fleece-jacket.png` },
+  fleece: { name: "Fleece jacket", note: "Maroon hoodie, full zip, crest on the left chest", src: `${M}2300ffb6528846c43a14cc9502667173_ileys-fleece-jacket.png` },
   trousers: { name: "School trousers", note: "Midnight blue", src: gen("387a7accdddf3c70f5d26bdb678a1055") },
   schoolShoes: { name: "School shoes", note: "Plain black", src: gen("7cbfe6218fe8b1abde4a3f23817c513f") },
   dress: { name: "School dress", tag: "Front", note: "Tartan, maroon waistband, white shirt sleeves", src: gen("4a8854b668ea3eaf3f7e2de751fca63e") },
@@ -65,8 +65,8 @@ export const CATEGORIES = {
     girls: [
       {
         title: "Formal uniform",
-        note: "One complete dress: a school tartan bodice and pleated tartan skirt joined by a maroon waistband, with a white collar, long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress. The maroon school sweater can be worn over the dress, under the veil.",
-        items: ["dress", "dressBack", "sweater", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
+        note: "One complete dress: a school tartan bodice and pleated tartan skirt joined by a maroon waistband, with a white collar, long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress. Over the dress, girls can wear the maroon school sweater or the maroon fleece jacket, the same one the boys wear.",
+        items: ["dress", "dressBack", "sweater", "fleece", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
       {
         title: "Sports uniform",
