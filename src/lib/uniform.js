@@ -13,10 +13,10 @@
 // back are the genuine school logo, composited in. Every girls' school dress has long white shirt
 // sleeves with buttoned cuffs, a plain front and a concealed back zip. The Category B dress is navy
 // in the body and skirt, with a white collar, a white hem and the same white shirt sleeves.
-// Every girls' hijab is a shaped, ready-to-wear school hijab, never a rectangular scarf wrapped
-// around the body. It is long and generously sized: it covers the head, neck and shoulders, drapes
-// loosely over the uniform or the fleece hoodie, and falls down the back to about the lower back,
-// sometimes lower. It is never a short headscarf that stops at the shoulders.
+// Every girls' hijab is a long one-piece school hijab, never a rectangular scarf wrapped round the
+// neck: a snug fitted headpiece frames the face and is joined to a long, wide drape that covers the
+// neck, both shoulders and chest and falls over the uniform or the fleece hoodie to about mid-thigh.
+// It is never a short headscarf that stops at the shoulders.
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 const gen = (id) => `${M}${id}_generated_image.png`;
 
@@ -31,8 +31,8 @@ export const GARMENTS = {
   dressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("07d3da8b4edeb63eb622394166682c69") },
   dressEarly: { name: "School dress", tag: "Front", note: "Same design, cut for the youngest girls", src: gen("e82558ee63341d0c7295727e0fc49d71") },
   dressEarlyBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("b8b0b9011fae20bb47765e35f2dc5550") },
-  hijab: { name: "School hijab", note: "Shaped pull-on hijab, long and loose, white; covers the head, neck and shoulders and drapes to the lower back", src: gen("87f02dd7495bde8377a04523da32eece") },
-  hijabDrape: { name: "School hijab", tag: "Length", note: "Over the dress or the hoodie, the long drape falls down the back to about the lower back", src: gen("0119e13ec3a99c80b2171e61166b2f83") },
+  hijab: { name: "School hijab", note: "Long one-piece pull-on hijab in white: fitted headpiece, wide drape over the shoulders and chest falling to about mid-thigh", src: gen("776ea36e802324372bc65d7e06254027") },
+  hijabDrape: { name: "School hijab", tag: "Length", note: "Worn over the dress or the hoodie, the long drape falls to about mid-thigh", src: gen("eb387b8bd0e5833dcb239d29db7c18dd") },
   whiteTrousers: { name: "Trousers", note: "White, worn under the dress", src: gen("86c94015e87b5d257534adac5d75c8ad") },
   whiteSocks: { name: "Socks", note: "White", src: gen("523036ec28cf0cdeac64a439758d132a") },
   midnightSocks: { name: "Socks", note: "Midnight blue", src: gen("6c2b87adc01f5fdd7ba4cdedb4540443") },
@@ -74,7 +74,7 @@ export const CATEGORIES = {
     girls: [
       {
         title: "Formal uniform",
-        note: "One complete dress: a school tartan bodice and pleated tartan skirt joined by a maroon waistband, with a white collar, long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip. It is worn over white trousers, with the long white school hijab over the dress, its drape falling down the back to about the lower back. Over the dress, girls can wear the maroon school sweater or the maroon fleece jacket, the same one the boys wear.",
+        note: "One complete dress: a school tartan bodice and pleated tartan skirt joined by a maroon waistband, with a white collar, long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip. It is worn over white trousers, with the long white school hijab over the dress, its wide drape falling to about mid-thigh. Over the dress, girls can wear the maroon school sweater or the maroon fleece jacket, the same one the boys wear.",
         items: ["dress", "dressBack", "sweater", "fleece", "hijab", "hijabDrape", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
       {
@@ -114,7 +114,7 @@ export const CATEGORIES = {
     girls: [
       {
         title: "School uniform",
-        note: "One complete one-piece dress, cut like the younger girls' dress: full length, a plain midnight blue body and pleated skirt, a white collar, a front zip in the dress colour down to about navel height, a white hem at the bottom, and the same long white shirt sleeves with white buttoned cuffs. It is worn over white trousers, with the long white school hijab, which drapes loosely over the dress down the back to about the lower back, and white socks. In cold weather the navy fleece hoodie is worn over the dress, with the hijab kept on over it.",
+        note: "One complete one-piece dress, cut like the younger girls' dress: full length, a plain midnight blue body and pleated skirt, a white collar, a front zip in the dress colour down to about navel height, a white hem at the bottom, and the same long white shirt sleeves with white buttoned cuffs. It is worn over white trousers, with the long white school hijab, which drapes long and wide over the dress to about mid-thigh, and white socks. In cold weather the navy fleece hoodie is worn over the dress, with the hijab kept on over it.",
         items: ["olderDress", "hoodie", "hijab", "hijabDrape", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
     ],
