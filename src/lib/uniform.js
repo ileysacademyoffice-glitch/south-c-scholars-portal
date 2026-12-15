@@ -3,9 +3,13 @@
 // only the age and size labels change, except that Playgroup and PP1 girls get a smaller cut
 // of the same dress (see `swap` on those grades). Garment images are illustrative product
 // renders (clothing only, no people) made to the school's specification; Category A's formal
-// uniform follows photos of the real uniform. The crest on the sweater, fleece, vest, coat and shirt pocket
-// and the white logo on the tracksuit jacket's chest and back are the genuine school logo, composited in. Every girls' school
-// dress has long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip.
+// uniform follows photos of the real uniform. Category B is the corrected reference: boys in the
+// long-sleeved white school shirt and school trousers, girls in the long-sleeved white shirt with
+// the long navy skirt over white trousers and the white veil, and both in a navy fleece hoodie for
+// cold weather. The maroon sweater and maroon fleece belong to Category A only. The crest on the
+// sweater, fleece, hoodie and shirt pocket and the white logo on the tracksuit jacket's chest and
+// back are the genuine school logo, composited in. Every girls' school dress has long white shirt
+// sleeves with buttoned cuffs, a plain front and a concealed back zip.
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 const gen = (id) => `${M}${id}_generated_image.png`;
 
@@ -20,8 +24,6 @@ export const GARMENTS = {
   dressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("07d3da8b4edeb63eb622394166682c69") },
   dressEarly: { name: "School dress", tag: "Front", note: "Same design, cut for the youngest girls", src: gen("e82558ee63341d0c7295727e0fc49d71") },
   dressEarlyBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("b8b0b9011fae20bb47765e35f2dc5550") },
-  collarDress: { name: "School dress", tag: "Front", note: "White collar, white shirt sleeves with buttoned cuffs", src: `${M}45bf4cc5d4c5fba14b8e1a122f4bbbea_ileys-girls-dress-b-front.png` },
-  collarDressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("45546c53ebee64d7fb470c382a87752d") },
   hijab: { name: "School veil", note: "White, covers the hair, shoulders and chest", src: gen("afe41b4d6810a9afa967f6334b763130") },
   whiteTrousers: { name: "Trousers", note: "White, worn under the dress", src: gen("86c94015e87b5d257534adac5d75c8ad") },
   whiteSocks: { name: "Socks", note: "White", src: gen("523036ec28cf0cdeac64a439758d132a") },
@@ -32,8 +34,8 @@ export const GARMENTS = {
   trackTrousers: { name: "Tracksuit trousers", note: "Two white side stripes", src: gen("942d5a759e8d9928611e77631564737b") },
   tshirt: { name: "Sports T-shirt", tag: "Hot weather", note: "Breathable, worn instead of the jacket", src: gen("2e61e6f1ace6aa52cfebc02804efe8cb") },
   sportsSkirt: { name: "Sports skirt", note: "White piping on the hem and side slits", src: gen("fa9873cf90afcb72df993cee39700fe6") },
-  vest: { name: "School vest", note: "With the school crest", src: `${M}42bcdf21192807c1670c31e2c8679352_ileys-school-vest.png` },
-  coat: { name: "Hooded school coat", note: "Heavy and warm, with the crest", src: `${M}b3b29a51ae2a363e86408a96a36b9ba8_ileys-hooded-coat.png` },
+  hoodie: { name: "Navy fleece hoodie", note: "Cold weather only, worn over the uniform", src: gen("45baf832a887bed9e089b41ca2511df8") },
+  skirtLong: { name: "Long school skirt", note: "Midnight blue, worn with the shirt", src: gen("02f6e2b3abbacc0cf45ea6531eac7a86") },
 };
 
 export const SWATCHES = {
@@ -84,22 +86,33 @@ export const CATEGORIES = {
   B: {
     label: "Category B",
     name: "Grade 7 and above",
-    summary: "One shared design for Grade 7, Grade 8 and above.",
-    boys: [{ title: "School uniform", items: ["vest", "coat", "trousers", "midnightSocks", "schoolShoes"] }],
+    summary: "White shirt, school trousers, the long navy skirt, and a navy fleece hoodie for cold weather.",
+    boys: [
+      {
+        title: "School uniform",
+        note: "The long-sleeved white school shirt, worn with the school trousers.",
+        items: ["shirt", "trousers", "midnightSocks", "schoolShoes"],
+      },
+      {
+        title: "Cold weather",
+        note: "The navy fleece hoodie is a separate outer garment, worn over the white shirt when the weather is cold.",
+        items: ["hoodie"],
+      },
+    ],
     looks: [
-      { title: "With the school vest", items: ["vest", "trousers", "midnightSocks", "schoolShoes"] },
-      { title: "With the hooded coat", items: ["coat", "trousers", "midnightSocks", "schoolShoes"] },
+      { title: "Everyday: shirt and trousers", items: ["shirt", "trousers", "midnightSocks", "schoolShoes"] },
+      { title: "Cold weather: with the navy fleece hoodie", items: ["hoodie", "trousers", "midnightSocks", "schoolShoes"] },
     ],
     girls: [
       {
         title: "School uniform",
-        note: "No skirt. The midnight-blue dress has a white collar, long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress.",
-        items: ["collarDress", "collarDressBack", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
+        note: "The long-sleeved white shirt with the long navy skirt, worn over white trousers, with the white school veil and white socks. In cold weather the navy fleece hoodie is worn over the shirt, with the veil kept on.",
+        items: ["shirt", "skirtLong", "hoodie", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
     ],
     swatches: [
-      { key: "midnight", uses: "Vest, hooded coat, trousers, dress, boys' socks" },
-      { key: "white", uses: "Veil, dress collar and sleeves, girls' trousers and socks" },
+      { key: "midnight", uses: "Fleece hoodie, trousers, skirt, boys' socks" },
+      { key: "white", uses: "Shirt, veil, girls' trousers and socks" },
       { key: "black", uses: "School shoes" },
     ],
   },
