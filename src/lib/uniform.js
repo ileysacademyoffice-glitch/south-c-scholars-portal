@@ -4,9 +4,11 @@
 // of the same dress (see `swap` on those grades). Garment images are illustrative product
 // renders (clothing only, no people) made to the school's specification; Category A's formal
 // uniform follows photos of the real uniform. Category B is the corrected reference: boys in the
-// long-sleeved white school shirt and school trousers, girls in the long-sleeved white shirt with
-// the long navy skirt over white trousers and the white veil, and both in a navy fleece hoodie for
-// cold weather. The maroon sweater and maroon fleece belong to Category A only. The crest on the
+// long-sleeved white school shirt and school trousers, girls in a one-piece midnight-blue school
+// dress built like the younger girls' dress (white collar, front zip in the dress colour to the
+// navel, white hem) worn over white trousers with the white veil, and both in a navy fleece hoodie
+// for cold weather. The hoodie carries the full-colour school crest, never a white-only version.
+// The maroon sweater and maroon fleece belong to Category A only. The crest on the
 // sweater, fleece, hoodie and shirt pocket and the white logo on the tracksuit jacket's chest and
 // back are the genuine school logo, composited in. Every girls' school dress has long white shirt
 // sleeves with buttoned cuffs, a plain front and a concealed back zip.
@@ -34,8 +36,8 @@ export const GARMENTS = {
   trackTrousers: { name: "Tracksuit trousers", note: "Two white side stripes", src: gen("942d5a759e8d9928611e77631564737b") },
   tshirt: { name: "Sports T-shirt", tag: "Hot weather", note: "Breathable, worn instead of the jacket", src: gen("2e61e6f1ace6aa52cfebc02804efe8cb") },
   sportsSkirt: { name: "Sports skirt", note: "White piping on the hem and side slits", src: gen("fa9873cf90afcb72df993cee39700fe6") },
-  hoodie: { name: "Navy fleece hoodie", note: "Cold weather only, worn over the uniform", src: gen("45baf832a887bed9e089b41ca2511df8") },
-  skirtLong: { name: "Long school skirt", note: "Midnight blue, worn with the shirt", src: gen("02f6e2b3abbacc0cf45ea6531eac7a86") },
+  hoodie: { name: "Navy fleece hoodie", note: "Cold weather only, over the uniform, full-colour school logo", src: gen("8f71cc6f9ce7b02646d8dd0c2edabaa9") },
+  olderDress: { name: "School dress", note: "One-piece, white collar, front zip, white hem", src: gen("d42bc231ac8d7df365ec7ee511c8c55a") },
 };
 
 export const SWATCHES = {
@@ -86,7 +88,7 @@ export const CATEGORIES = {
   B: {
     label: "Category B",
     name: "Grade 7 and above",
-    summary: "White shirt, school trousers, the long navy skirt, and a navy fleece hoodie for cold weather.",
+    summary: "White shirt and school trousers, the one-piece school dress, and a navy fleece hoodie for cold weather.",
     boys: [
       {
         title: "School uniform",
@@ -106,13 +108,13 @@ export const CATEGORIES = {
     girls: [
       {
         title: "School uniform",
-        note: "The long-sleeved white shirt with the long navy skirt, worn over white trousers, with the white school veil and white socks. In cold weather the navy fleece hoodie is worn over the shirt, with the veil kept on.",
-        items: ["shirt", "skirtLong", "hoodie", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
+        note: "One complete one-piece dress, built like the younger girls' dress but in plain midnight blue: full length, long sleeves with buttoned cuffs, a white collar, a front zip in the dress colour down to about navel height, and a white hem at the bottom. It is worn over white trousers, with the white school veil and white socks. In cold weather the navy fleece hoodie is worn over the dress, with the veil kept on.",
+        items: ["olderDress", "hoodie", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
     ],
     swatches: [
-      { key: "midnight", uses: "Fleece hoodie, trousers, skirt, boys' socks" },
-      { key: "white", uses: "Shirt, veil, girls' trousers and socks" },
+      { key: "midnight", uses: "Fleece hoodie, trousers, dress, boys' socks" },
+      { key: "white", uses: "Shirt, veil, dress collar and hem, girls' trousers and socks" },
       { key: "black", uses: "School shoes" },
     ],
   },
