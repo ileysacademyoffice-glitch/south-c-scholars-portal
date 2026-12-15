@@ -3,14 +3,14 @@
 // only the age and size labels change, except that Playgroup and PP1 girls get a smaller cut
 // of the same dress (see `swap` on those grades). Garment images are illustrative product
 // renders (clothing only, no people) made to the school's specification; Category A's formal
-// uniform follows photos of the real uniform. The crest on the sweater, fleece, vest and coat
+// uniform follows photos of the real uniform. The crest on the sweater, fleece, vest, coat and shirt pocket
 // and the white logo on the tracksuit jacket's chest and back are the genuine school logo, composited in. Every girls' school
 // dress has long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip.
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 const gen = (id) => `${M}${id}_generated_image.png`;
 
 export const GARMENTS = {
-  shirt: { name: "White school shirt", note: "Long sleeves, chest pocket", src: gen("617f16011b2763365d52833e986b1cb4") },
+  shirt: { name: "White school shirt", note: "Long sleeves, school logo on the left chest pocket", src: `${M}e5816c95a05654239d9e67ba6d50b621_ileys-school-shirt.png` },
   tie: { name: "School tie", note: "Midnight blue, diagonal white stripes", src: gen("fa8b15d5fcb1ba3c9cd363d1c3151411") },
   sweater: { name: "School sweater", note: "Maroon V-neck, white-striped trim, school crest", src: `${M}1194ab8e402dc9dc77129c154c658fb4_ileys-school-sweater.png` },
   fleece: { name: "Fleece jacket", note: "Maroon hoodie, full zip, crest on the left chest", src: `${M}2300ffb6528846c43a14cc9502667173_ileys-fleece-jacket.png` },
