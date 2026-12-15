@@ -4,6 +4,7 @@ import DayStory from "@/components/site/DayStory";
 import QuickLinks from "@/components/site/QuickLinks";
 import { buildDay } from "@/components/site/dayStops";
 import HomeHero from "@/components/site/home/HomeHero";
+import LabFilm from "@/components/site/home/LabFilm";
 import LifeStrip from "@/components/site/home/LifeStrip";
 import ValuesSection from "@/components/site/home/ValuesSection";
 import Worlds from "@/components/site/home/Worlds";
@@ -34,6 +35,7 @@ function Home() {
   return (
     <>
       <HomeHero photo={heroPhoto} />
+      <LabFilm />
       <QuickLinks />
       <Worlds />
       <ValuesSection />
