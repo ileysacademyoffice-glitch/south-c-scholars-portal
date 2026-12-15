@@ -10,8 +10,9 @@
 // for cold weather. The hoodie carries the full-colour school crest, never a white-only version.
 // The maroon sweater and maroon fleece belong to Category A only. The crest on the
 // sweater, fleece, hoodie and shirt pocket and the white logo on the tracksuit jacket's chest and
-// back are the genuine school logo, composited in. Every girls' school dress has long white shirt
-// sleeves with buttoned cuffs, a plain front and a concealed back zip.
+// back are the genuine school logo, composited in. Category A girls' dresses have long white shirt
+// sleeves with buttoned cuffs, a plain front and a concealed back zip. The Category B dress is navy
+// throughout, sleeves and cuffs included, with only the collar and the hem in white.
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 const gen = (id) => `${M}${id}_generated_image.png`;
 
@@ -36,8 +37,8 @@ export const GARMENTS = {
   trackTrousers: { name: "Tracksuit trousers", note: "Two white side stripes", src: gen("942d5a759e8d9928611e77631564737b") },
   tshirt: { name: "Sports T-shirt", tag: "Hot weather", note: "Breathable, worn instead of the jacket", src: gen("2e61e6f1ace6aa52cfebc02804efe8cb") },
   sportsSkirt: { name: "Sports skirt", note: "White piping on the hem and side slits", src: gen("fa9873cf90afcb72df993cee39700fe6") },
-  hoodie: { name: "Navy fleece hoodie", note: "Cold weather only, over the uniform, full-colour school logo", src: gen("8f71cc6f9ce7b02646d8dd0c2edabaa9") },
-  olderDress: { name: "School dress", note: "One-piece, white collar, front zip, white hem", src: gen("d42bc231ac8d7df365ec7ee511c8c55a") },
+  hoodie: { name: "Navy fleece hoodie", note: "Cold weather only, over the uniform, full-colour school crest", src: gen("62d2032219137d13a4b9cee9d40b0306") },
+  olderDress: { name: "School dress", note: "One-piece, navy sleeves, white collar and hem", src: gen("b49d83a127e85b188729fb92598ad726") },
 };
 
 export const SWATCHES = {
@@ -108,7 +109,7 @@ export const CATEGORIES = {
     girls: [
       {
         title: "School uniform",
-        note: "One complete one-piece dress, built like the younger girls' dress but in plain midnight blue: full length, long sleeves with buttoned cuffs, a white collar, a front zip in the dress colour down to about navel height, and a white hem at the bottom. It is worn over white trousers, with the white school veil and white socks. In cold weather the navy fleece hoodie is worn over the dress, with the veil kept on.",
+        note: "One complete one-piece dress, cut like the younger girls' dress but in plain midnight blue throughout: full length, long navy sleeves with navy buttoned cuffs, a white collar, a front zip in the dress colour down to about navel height, and a white hem at the bottom. Only the collar and the hem are white. It is worn over white trousers, with the white school veil and white socks. In cold weather the navy fleece hoodie is worn over the dress, with the veil kept on.",
         items: ["olderDress", "hoodie", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
     ],
