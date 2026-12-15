@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { base44 } from "@/api/base44Client";
-import { getVideoStudio, startVideoClip, checkVideoClip } from "@/lib/video-studio-fns";
+import { generateVideoClip, getVideoStudio } from "@/lib/video-studio-fns";
+import { sampleFor } from "@/lib/video-studio";
 
 const DEMO_MS = 6000;
-const POLL_MS = 5000;
-const MAX_POLLS = 36;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -19,8 +17,7 @@ export default function useClipGeneration() {
   const runRef = useRef(0);
 
   const studio = useServerFn(getVideoStudio);
-  const start = useServerFn(startVideoClip);
-  const check = useServerFn(checkVideoClip);
+  const render = useServerFn(generateVideoClip);
 
   useEffect(() => {
     let alive = true;
@@ -47,7 +44,7 @@ export default function useClipGeneration() {
   }, [status, mode]);
 
   const generate = useCallback(
-    async ({ prompt, style, aspect, file }) => {
+    async ({ prompt, style, aspect }) => {
       const run = ++runRef.current;
       setStatus("working");
       setProgress(3);
@@ -55,45 +52,31 @@ export default function useClipGeneration() {
       setClip(null);
 
       try {
-        let image_uri = "";
-        if (file && mode === "live") {
-          const uploaded = await base44.integrations.Core.UploadPrivateFile({ file });
-          image_uri = uploaded.file_uri;
-        }
-
-        const started = await start({ data: { prompt, style, aspect, image_uri } });
-        if (run !== runRef.current) return;
-
-        if (started.mode === "demo") {
+        if (mode !== "live") {
           await sleep(DEMO_MS);
           if (run !== runRef.current) return;
           setProgress(100);
-          setClip({ url: started.url, mode: "demo", aspect, prompt });
+          setClip({ url: sampleFor(aspect).src, mode: "demo", aspect, prompt });
           setStatus("ready");
           return;
         }
 
-        for (let i = 0; i < MAX_POLLS; i++) {
-          await sleep(POLL_MS);
-          if (run !== runRef.current) return;
-          const result = await check({ data: { requestId: started.requestId, model: started.model } });
-          if (run !== runRef.current) return;
-          if (result.status === "ready") {
-            setProgress(100);
-            setClip({ url: result.url, mode: "live", aspect, prompt });
-            setStatus("ready");
-            return;
-          }
-          if (result.status === "failed") throw new Error(result.message || "The render failed.");
-        }
-        throw new Error("The render is taking longer than expected. Please try again.");
+        const result = await render({ data: { prompt, style, aspect } });
+        if (run !== runRef.current) return;
+        setProgress(100);
+        setClip({ url: result.url, mode: "live", aspect, prompt });
+        setStatus("ready");
       } catch (err) {
         if (run !== runRef.current) return;
-        setError(err?.message || "Something went wrong. Please try again.");
+        setError(
+          err?.status === 401
+            ? "Sign in again to render a clip."
+            : err?.message || "Something went wrong. Please try again."
+        );
         setStatus("error");
       }
     },
-    [mode, start, check]
+    [mode, render]
   );
 
   const reset = useCallback(() => {

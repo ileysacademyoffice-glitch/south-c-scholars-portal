@@ -8,10 +8,9 @@ export default function VideoStudio() {
   const [prompt, setPrompt] = useState("");
   const [style, setStyle] = useState(STYLES[0].id);
   const [aspect, setAspect] = useState("16:9");
-  const [file, setFile] = useState(null);
   const generation = useClipGeneration();
 
-  const generate = () => generation.generate({ prompt, style, aspect, file });
+  const generate = () => generation.generate({ prompt, style, aspect });
 
   return (
     <div className="grid gap-6 lg:grid-cols-12">
@@ -23,8 +22,6 @@ export default function VideoStudio() {
           onStyle={setStyle}
           aspect={aspect}
           onAspect={setAspect}
-          file={file}
-          onFile={setFile}
           mode={generation.mode}
           needsSignIn={generation.needsSignIn}
           busy={generation.status === "working"}

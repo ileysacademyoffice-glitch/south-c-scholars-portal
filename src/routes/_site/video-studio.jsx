@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_site/video-studio")({
       {
         name: "description",
         content:
-          "Turn a written scene into a short school video clip. Choose a style, a shape and an optional reference image, then download the MP4.",
+          "Turn a written scene into a short school video clip. Choose a style and a shape, render it, then download the MP4.",
       },
     ],
   }),

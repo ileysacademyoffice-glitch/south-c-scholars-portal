@@ -16,7 +16,7 @@ export default function GeneratingStage({ progress, mode }) {
       <Progress value={progress} className="mt-3 h-2" />
       <p className="mt-3 text-sm text-muted-foreground">
         {mode === "live"
-          ? "A live render usually takes one to three minutes. Keep this page open."
+          ? "A render usually takes about a minute. Keep this page open."
           : "Demo mode: your sample clip appears in a few seconds."}
       </p>
 

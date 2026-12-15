@@ -1,10 +1,10 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import AspectToggle from "@/components/site/studio/AspectToggle";
-import ImageUpload from "@/components/site/studio/ImageUpload";
 import StylePicker from "@/components/site/studio/StylePicker";
 import { PROMPT_MIN } from "@/lib/video-studio";
 
@@ -15,8 +15,6 @@ export default function PromptForm({
   onStyle,
   aspect,
   onAspect,
-  file,
-  onFile,
   mode,
   needsSignIn,
   busy,
@@ -48,10 +46,14 @@ export default function PromptForm({
       </div>
       <p className="mt-1 text-sm text-muted-foreground">
         {mode === "live"
-          ? "Clips render with your connected video API."
-          : "Sample clips until you add a video API key."}
+          ? "Your scene is rendered as a new clip, about 30 integration credits each."
+          : "You will get one of the example clips. Sign in to render your own."}
       </p>
-      {needsSignIn && <p className="mt-2 text-sm text-primary">Sign in to render live clips.</p>}
+      {needsSignIn && (
+        <p className="mt-2 text-sm text-primary">
+          <Link to="/login" className="underline underline-offset-2">Sign in</Link> to render a new clip of your own.
+        </p>
+      )}
 
       <div className="mt-6 space-y-2">
         <Label htmlFor="clip-scene">Describe the scene</Label>
@@ -75,10 +77,6 @@ export default function PromptForm({
         <AspectToggle value={aspect} onChange={onAspect} />
       </div>
 
-      <div className="mt-6">
-        <ImageUpload file={file} onFile={onFile} />
-      </div>
-
       {error && <p className="mt-4 text-sm text-primary">{error}</p>}
 
       <Button
@@ -89,7 +87,9 @@ export default function PromptForm({
         <Sparkles className="mr-2 h-4 w-4" />
         {busy ? "Rendering…" : "Generate video"}
       </Button>
-      <p className="mt-3 text-center text-xs text-muted-foreground">Short clips, about four to eight seconds.</p>
+      <p className="mt-3 text-center text-xs text-muted-foreground">
+        A six-second clip, about a minute to render.
+      </p>
     </form>
   );
 }

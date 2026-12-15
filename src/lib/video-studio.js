@@ -1,6 +1,8 @@
 // Video studio configuration shared by the page and the backend.
-// The sample clips are illustrative renders made for this page; they stand in for
-// generated clips until a video API key is added (see VIDEO_API_KEY).
+// New clips are rendered by the platform's built-in video generation, billed in
+// integration credits. The sample clips are illustrative renders made for this page.
+export const CLIP_SECONDS = 6;
+export const CLIP_CREDITS = 30;
 const V = "https://media.base44.com/videos/public/6b1f9ca238d4f4f060edd905/";
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 
