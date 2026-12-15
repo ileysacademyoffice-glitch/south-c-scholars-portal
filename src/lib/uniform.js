@@ -6,13 +6,16 @@
 // uniform follows photos of the real uniform. Category B is the corrected reference: boys in the
 // long-sleeved white school shirt and school trousers, girls in a one-piece midnight-blue school
 // dress built like the younger girls' dress (white collar, front zip in the dress colour to the
-// navel, white hem) worn over white trousers with the white veil, and both in a navy fleece hoodie
+// navel, white hem) worn over white trousers with the long white hijab, and both in a navy fleece hoodie
 // for cold weather. The hoodie carries the full-colour school crest, never a white-only version.
 // The maroon sweater and maroon fleece belong to Category A only. The crest on the
 // sweater, fleece, hoodie and shirt pocket and the white logo on the tracksuit jacket's chest and
 // back are the genuine school logo, composited in. Every girls' school dress has long white shirt
 // sleeves with buttoned cuffs, a plain front and a concealed back zip. The Category B dress is navy
 // in the body and skirt, with a white collar, a white hem and the same white shirt sleeves.
+// Every girls' hijab is long and generously sized: it covers the head, neck and shoulders, drapes
+// loosely over the uniform or the fleece hoodie, and falls down the back to about the lower back,
+// sometimes lower. It is never a short headscarf that stops at the shoulders.
 const M = "https://media.base44.com/images/public/6b1f9ca238d4f4f060edd905/";
 const gen = (id) => `${M}${id}_generated_image.png`;
 
@@ -27,7 +30,8 @@ export const GARMENTS = {
   dressBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("07d3da8b4edeb63eb622394166682c69") },
   dressEarly: { name: "School dress", tag: "Front", note: "Same design, cut for the youngest girls", src: gen("e82558ee63341d0c7295727e0fc49d71") },
   dressEarlyBack: { name: "School dress", tag: "Back", note: "Concealed zip, lower back to neckline", src: gen("b8b0b9011fae20bb47765e35f2dc5550") },
-  hijab: { name: "School veil", note: "White, covers the hair, shoulders and chest", src: gen("afe41b4d6810a9afa967f6334b763130") },
+  hijab: { name: "School hijab", note: "Long and loose, white; covers the head, neck and shoulders and drapes to the lower back", src: gen("3bc431ced27ede53644fe6d9caaf34bb") },
+  hijabDrape: { name: "School hijab", tag: "Length", note: "Over the dress or the hoodie, the long drape falls down the back to about the lower back", src: gen("22b890cf0a44fddf1e5c1d3393e89890") },
   whiteTrousers: { name: "Trousers", note: "White, worn under the dress", src: gen("86c94015e87b5d257534adac5d75c8ad") },
   whiteSocks: { name: "Socks", note: "White", src: gen("523036ec28cf0cdeac64a439758d132a") },
   midnightSocks: { name: "Socks", note: "Midnight blue", src: gen("6c2b87adc01f5fdd7ba4cdedb4540443") },
@@ -69,19 +73,19 @@ export const CATEGORIES = {
     girls: [
       {
         title: "Formal uniform",
-        note: "One complete dress: a school tartan bodice and pleated tartan skirt joined by a maroon waistband, with a white collar, long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip. It is worn over white trousers, with the white school veil over the dress. Over the dress, girls can wear the maroon school sweater or the maroon fleece jacket, the same one the boys wear.",
-        items: ["dress", "dressBack", "sweater", "fleece", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
+        note: "One complete dress: a school tartan bodice and pleated tartan skirt joined by a maroon waistband, with a white collar, long white shirt sleeves with buttoned cuffs, a plain front and a concealed back zip. It is worn over white trousers, with the long white school hijab over the dress, its drape falling down the back to about the lower back. Over the dress, girls can wear the maroon school sweater or the maroon fleece jacket, the same one the boys wear.",
+        items: ["dress", "dressBack", "sweater", "fleece", "hijab", "hijabDrape", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
       {
         title: "Sports uniform",
-        note: "The same tracksuit as the boys, with the school logo in white on the chest and back of the jacket. The sports skirt is worn over the striped trousers, with the white school veil. In hot weather, the sports T-shirt is worn instead of the jacket.",
+        note: "The same tracksuit as the boys, with the school logo in white on the chest and back of the jacket. The sports skirt is worn over the striped trousers, with the long white school hijab. In hot weather, the sports T-shirt is worn instead of the jacket.",
         items: ["hijab", "jacketFront", "jacketBack", "tshirt", "sportsSkirt", "trackTrousers", "whiteSocks", "sportsShoes"],
       },
     ],
     swatches: [
       { key: "maroon", uses: "Sweater, fleece jacket, dress waistband" },
       { key: "midnight", uses: "Tie, trousers, tracksuit, sports skirt, boys' socks" },
-      { key: "white", uses: "Shirt, dress collar and sleeves, veil, girls' trousers and socks, sweater trim, stripes, skirt piping, tracksuit logo" },
+      { key: "white", uses: "Shirt, dress collar and sleeves, long hijab, girls' trousers and socks, sweater trim, stripes, skirt piping, tracksuit logo" },
       { key: "tartan", uses: "Girls' dress bodice and skirt" },
       { key: "black", uses: "School and sports shoes" },
     ],
@@ -109,13 +113,13 @@ export const CATEGORIES = {
     girls: [
       {
         title: "School uniform",
-        note: "One complete one-piece dress, cut like the younger girls' dress: full length, a plain midnight blue body and pleated skirt, a white collar, a front zip in the dress colour down to about navel height, a white hem at the bottom, and the same long white shirt sleeves with white buttoned cuffs. It is worn over white trousers, with the white school veil and white socks. In cold weather the navy fleece hoodie is worn over the dress, with the veil kept on.",
-        items: ["olderDress", "hoodie", "hijab", "whiteTrousers", "whiteSocks", "schoolShoes"],
+        note: "One complete one-piece dress, cut like the younger girls' dress: full length, a plain midnight blue body and pleated skirt, a white collar, a front zip in the dress colour down to about navel height, a white hem at the bottom, and the same long white shirt sleeves with white buttoned cuffs. It is worn over white trousers, with the long white school hijab, which drapes loosely over the dress down the back to about the lower back, and white socks. In cold weather the navy fleece hoodie is worn over the dress, with the hijab kept on over it.",
+        items: ["olderDress", "hoodie", "hijab", "hijabDrape", "whiteTrousers", "whiteSocks", "schoolShoes"],
       },
     ],
     swatches: [
       { key: "midnight", uses: "Fleece hoodie, trousers, dress, boys' socks" },
-      { key: "white", uses: "Shirt, veil, dress collar, sleeves and hem, girls' trousers and socks" },
+      { key: "white", uses: "Shirt, long hijab, dress collar, sleeves and hem, girls' trousers and socks" },
       { key: "black", uses: "School shoes" },
     ],
   },
