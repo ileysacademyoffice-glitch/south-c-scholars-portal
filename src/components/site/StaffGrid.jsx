@@ -6,7 +6,7 @@ export default function StaffGrid({ staff }) {
     <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {staff.map((s) => (
         <figure key={s.id} className="overflow-hidden rounded-3xl bg-secondary">
-          {s.image_url && <Photo src={s.image_url} alt={s.title} className="aspect-[4/5]" imgClass="object-top" />}
+          {s.image_url && <Photo src={s.image_url} alt={s.alt_text || s.title} className="aspect-[4/5]" imgClass="object-top" />}
           <figcaption className="p-5">
             <p className="font-heading text-xl font-semibold leading-tight text-navy">{s.title}</p>
             {s.subtitle && <p className="mt-1 text-sm font-medium text-primary">{s.subtitle}</p>}

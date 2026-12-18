@@ -24,7 +24,7 @@ export default function CampusLeadership({ photo }) {
       </div>
       {photo && (
         <figure className="md:col-span-6">
-          <Photo src={photo.image_url} alt={photo.title} className="aspect-[4/5] rounded-[2rem]" />
+          <Photo src={photo.image_url} alt={photo.alt_text || photo.title} className="aspect-[4/5] rounded-[2rem]" />
           <figcaption className="mt-3 text-sm text-muted-foreground">{photo.title}</figcaption>
         </figure>
       )}

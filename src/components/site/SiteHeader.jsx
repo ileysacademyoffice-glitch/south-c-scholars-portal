@@ -37,8 +37,8 @@ export default function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link to="/login" className="hidden h-11 items-center gap-2 rounded-full border border-navy/30 px-4 text-sm font-medium text-navy transition-colors hover:bg-secondary md:inline-flex">
-              <Lock className="h-4 w-4" aria-hidden="true" />
+            <Link to="/login" className="hidden items-center gap-1.5 px-2 text-sm text-muted-foreground transition-colors hover:text-navy xl:inline-flex">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
               Admin Login
             </Link>
             <Link to="/enquire" className="hidden h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-medium text-navy-foreground transition-colors hover:bg-navy/90 md:inline-flex">

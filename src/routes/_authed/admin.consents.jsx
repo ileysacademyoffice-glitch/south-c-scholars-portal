@@ -16,6 +16,11 @@ function Consents() {
     if (!confirm(`Record withdrawal of all publicity consent for ${c.learner_name}? Remember to unpublish any related website content.`)) return;
     const { error } = await supabase.from("MediaConsent").update({ withdrawn: true, withdrawn_date: new Date().toISOString().slice(0, 10), website: false, social_media: false, print: false, names_achievements_testimonials: false }).eq("id", c.id);
     if (error) { alert(error.message); return; }
+    // Take anything linked to this consent off the website straight away (the database does this too).
+    await supabase.from("Content").update({ status: "draft" }).eq("consent_id", c.id).eq("status", "published");
+    qc.invalidateQueries({ queryKey: ["content"] });
+    qc.invalidateQueries({ queryKey: ["consent-options"] });
+    qc.invalidateQueries({ queryKey: ["consent-rules"] });
     refresh();
   };
   return (

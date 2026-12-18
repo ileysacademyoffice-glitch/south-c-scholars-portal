@@ -1,12 +1,13 @@
-const LAB_FILM =
-  "https://media.base44.com/videos/public/6b1f9ca238d4f4f060edd905/edb27524dbe20d1c74c563759e03c11e_Computer_Lab_Hero.mp4";
+import { ASSETS, MEDIA_CONSENT } from "@/lib/school";
 
 // Full-bleed cinematic band: a silent, looping walk through the computer laboratory.
 export default function LabFilm() {
+  // Shows identifiable Grade 7 and 8 pupils: hidden until written consent is on file (see MEDIA_CONSENT).
+  if (!MEDIA_CONSENT.labFilm) return null;
   return (
     <section aria-label="Computer laboratory film" className="relative w-full overflow-hidden bg-navy">
       <video
-        src={LAB_FILM}
+        src={ASSETS.labFilm}
         autoPlay
         muted
         loop

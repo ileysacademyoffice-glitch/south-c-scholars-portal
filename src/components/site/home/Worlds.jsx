@@ -3,28 +3,27 @@ import { ArrowUpRight } from "lucide-react";
 import Chip from "@/components/site/Chip";
 import Eyebrow from "@/components/site/Eyebrow";
 import Photo from "@/components/site/Photo";
-import { ILLUSTRATIVE } from "@/lib/imagery";
 import { TONES } from "@/lib/tones";
 
 const WORLDS = [
   {
-    label: "Academics", tone: "navy", to: "/academics", img: ILLUSTRATIVE.ict, alt: "Illustration of pupils learning in an ICT lab",
-    title: "A modern CBC classroom", text: "Practical, learner-centred lessons from Play Group to Grade 8, supported by science and ICT laboratories.",
+    label: "Academics", tone: "navy", to: "/academics", key: "academics",
+    title: "A modern CBE classroom", text: "Practical, learner-centred lessons from Play Group to Grade 8, supported by science and ICT laboratories.",
     items: ["English", "Kiswahili", "Mathematics", "Science & Technology"],
   },
   {
-    label: "Islamic Education", tone: "gold", to: "/academics", hash: "islamic", img: ILLUSTRATIVE.quran, alt: "Illustration of a Qur'an on a carved wooden stand",
+    label: "Islamic Education", tone: "gold", to: "/academics", hash: "islamic", key: "islamic",
     title: "Faith at the heart of the day", text: "A dedicated programme at every level, aligned with the ICDC framework.",
     items: ["Qur'an & Hifdh", "Tajweed", "Arabic", "Tarbiyah"],
   },
   {
-    label: "Student Life", tone: "red", to: "/campus-life", img: ILLUSTRATIVE.skate, alt: "Illustration of a girl roller skating",
+    label: "Student Life", tone: "red", to: "/campus-life", key: "life",
     title: "Confident, active learners", text: "Sport, off-campus swimming and skating, educational trips and elected student leadership.",
     items: ["Football", "Swimming", "Skating", "Leadership"],
   },
 ];
 
-export default function Worlds() {
+export default function Worlds({ images }) {
   return (
     <section className="bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -36,7 +35,7 @@ export default function Worlds() {
           {WORLDS.map((w) => (
             <Link key={w.label} to={w.to} hash={w.hash} className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-shadow hover:shadow-lg">
               <div className={`h-1.5 ${TONES[w.tone].block}`} />
-              <Photo src={w.img} alt={w.alt} illustrative className="aspect-[4/3]" />
+              <Photo src={images[w.key].src} alt={images[w.key].alt} illustrative={images[w.key].illustrative} className="aspect-[4/3]" />
               <div className="flex flex-1 flex-col p-6">
                 <Chip tone={w.tone} className="w-fit">{w.label}</Chip>
                 <h3 className="mt-4 font-heading text-2xl font-semibold text-navy">{w.title}</h3>

@@ -15,14 +15,14 @@ const ISLAMIC = [
   ["Qisas", "Stories of the Prophets and lessons from Islamic history."],
 ];
 
-export default function IslamicStudies() {
+export default function IslamicStudies({ photo }) {
   return (
     <section id="islamic" className="scroll-mt-24 bg-secondary">
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
         <div className="grid items-center gap-10 md:grid-cols-12">
           <div className="relative md:col-span-6">
             <div className="absolute -bottom-3 -left-3 h-full w-full rounded-[2rem] bg-accent" />
-            <Photo src={ILLUSTRATIVE.madrasa} alt="Illustration of children reading at wooden stands in a madrasa" illustrative className="aspect-[16/10] rounded-[2rem]" />
+            <Photo src={photo?.image_url ?? ILLUSTRATIVE.madrasa} alt={photo ? photo.alt_text || photo.title : "Illustration of children reading at wooden stands in a madrasa"} illustrative={!photo} className="aspect-[16/10] rounded-[2rem]" />
           </div>
           <div className="md:col-span-6">
             <Chip tone="gold">Pillar two · Islamic Education</Chip>

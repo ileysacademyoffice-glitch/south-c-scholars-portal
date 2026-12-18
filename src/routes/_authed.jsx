@@ -2,7 +2,7 @@ import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { AuthGateError, requireSignedIn } from "@/components/auth/AuthGate";
 import AdminShell from "@/components/admin/AdminShell";
 
-export const Route = createFileRoute("/_authed")({ ssr: false, beforeLoad: requireSignedIn, errorComponent: AuthGateError, component: Authed });
+export const Route = createFileRoute("/_authed")({ ssr: false, head: () => ({ meta: [{ name: "robots", content: "noindex, nofollow" }] }), beforeLoad: requireSignedIn, errorComponent: AuthGateError, component: Authed });
 
 function Authed() {
   const { user } = Route.useRouteContext();

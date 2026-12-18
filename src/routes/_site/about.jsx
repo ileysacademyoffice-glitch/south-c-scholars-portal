@@ -6,12 +6,12 @@ import LeadershipCards from "@/components/site/LeadershipCards";
 import Eyebrow from "@/components/site/Eyebrow";
 import Photo from "@/components/site/Photo";
 import Reveal from "@/components/site/Reveal";
-import { ILLUSTRATIVE } from "@/lib/imagery";
+import { ILLUSTRATIVE, realOrAny } from "@/lib/imagery";
 import { listPublished } from "@/lib/server-fns";
 import { ASSETS, SCHOOL } from "@/lib/school";
 
 export const Route = createFileRoute("/_site/about")({
-  loader: () => listPublished({ data: { kinds: ["staff"] } }),
+  loader: () => listPublished({ data: { kinds: ["staff", "photo"] } }),
   head: () => ({ meta: [{ title: "About Us | ILEYS Academy Integrated School, South C" }, { name: "description", content: "Learn about ILEYS Academy Integrated School in South C, Nairobi: our motto, vision, mission, core values and leadership." }] }),
   component: About,
 });
@@ -26,13 +26,15 @@ const DOTS = ["bg-navy", "bg-primary", "bg-accent"];
 const H2 = "mt-2 font-heading text-[clamp(1.9rem,4vw,3.25rem)] font-semibold leading-[1.08] text-navy";
 
 function About() {
-  const staff = Route.useLoaderData();
+  const items = Route.useLoaderData();
+  const staff = items.filter((i) => i.kind === "staff");
+  const band = realOrAny(items.filter((i) => i.kind === "photo"), ["about-band"], { src: ILLUSTRATIVE.library, alt: "Illustration of pupils reading in a sunlit library" });
   return (
     <>
       <PageHero
         eyebrow="About Us"
         title="An integrated school rooted in faith, knowledge and discipline"
-        intro={`Established in ${SCHOOL.established}, ${SCHOOL.name} in South C, Nairobi, offers the Kenyan Competency-Based Curriculum together with a structured Islamic education programme.`}
+        intro={`Established in ${SCHOOL.established}, ${SCHOOL.name} in South C, Nairobi, offers the Kenyan Competency-Based Education (CBE) curriculum together with a structured Islamic education programme.`}
         image={ASSETS.campus}
         imageAlt="ILEYS Academy campus in Akiba 2 Estate, South C"
       />
@@ -50,9 +52,9 @@ function About() {
           ))}
         </div>
         <Photo
-          src={ILLUSTRATIVE.library}
-          alt="Illustration of pupils reading in a sunlit library"
-          illustrative
+          src={band.src}
+          alt={band.alt}
+          illustrative={band.illustrative}
           className="mt-12 aspect-[4/3] rounded-[2rem] md:aspect-[21/9]"
         />
       </section>

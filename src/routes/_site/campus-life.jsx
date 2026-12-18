@@ -6,7 +6,7 @@ import Eyebrow from "@/components/site/Eyebrow";
 import CampusFacilities from "@/components/site/campus/CampusFacilities";
 import CampusLeadership from "@/components/site/campus/CampusLeadership";
 import CampusSports from "@/components/site/campus/CampusSports";
-import { ILLUSTRATIVE, featured } from "@/lib/imagery";
+import { ILLUSTRATIVE, featured, realOr } from "@/lib/imagery";
 import { listPublished } from "@/lib/server-fns";
 
 export const Route = createFileRoute("/_site/campus-life")({
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/_site/campus-life")({
 function CampusLife() {
   const photos = Route.useLoaderData();
   const election = featured(photos, "election") ?? featured(photos, "vote");
+  const hero = realOr(photos, ["campus-hero", "trip", "gradKG", "gradRed"], { src: ILLUSTRATIVE.football, alt: "Illustration of pupils playing football" });
 
   return (
     <>
@@ -26,13 +27,13 @@ function CampusLife() {
         tone="red"
         title="Learning, growing and leading together"
         intro="Facilities, sports, leadership and the everyday life of the school."
-        image={ILLUSTRATIVE.football}
-        imageAlt="Illustration of pupils playing football"
-        illustrative
+        image={hero.src}
+        imageAlt={hero.alt}
+        illustrative={hero.illustrative}
       />
 
-      <CampusFacilities />
-      <CampusSports />
+      <CampusFacilities photos={photos} />
+      <CampusSports photos={photos} />
       <CampusLeadership photo={election} />
 
       <section className="border-t border-border">

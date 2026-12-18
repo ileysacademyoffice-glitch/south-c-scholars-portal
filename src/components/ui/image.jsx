@@ -1,5 +1,6 @@
 import * as React from "react"
 import { ResponsiveImage } from "./responsive-image"
+import { resolveMedia } from "@/lib/media"
 import {
   getOriginalImageUrl,
   IMAGE_LOAD_MODE,
@@ -21,7 +22,7 @@ const FALLBACK_IMAGE_URL =
 const Image = React.forwardRef(
   (
     {
-      src: source,
+      src: rawSource,
       fittingType = "fill",
       originWidth,
       originHeight,
@@ -33,6 +34,7 @@ const Image = React.forwardRef(
     },
     ref
   ) => {
+    const source = resolveMedia(rawSource)
     const [previewSource, setPreviewSource] = React.useState(null)
     const preview = previewSource?.source === source ? previewSource : null
     const src = preview ? preview.value : source

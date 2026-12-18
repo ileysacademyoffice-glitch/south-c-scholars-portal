@@ -2,8 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Photo from "@/components/site/Photo";
-import { ILLUSTRATIVE } from "@/lib/imagery";
-import { waLink } from "@/lib/school";
+import { ASSETS, waLink } from "@/lib/school";
 
 export default function CtaBand() {
   return (
@@ -26,6 +25,9 @@ export default function CtaBand() {
                 <Link to="/enquire">Enquire about admission</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-navy-foreground/30 bg-transparent px-6 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground">
+                <Link to="/enquire" search={{ type: "visit" }}>Book a school visit</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-navy-foreground/30 bg-transparent px-6 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground">
                 <a href={waLink()} target="_blank" rel="noreferrer">
                   <MessageCircle className="h-4 w-4" /> WhatsApp us
                 </a>
@@ -33,7 +35,7 @@ export default function CtaBand() {
             </div>
           </div>
           <div className="relative min-h-[280px]">
-            <Photo src={ILLUSTRATIVE.arrival} alt="Illustration of a parent and child walking to a school gate" illustrative fill />
+            <Photo src={ASSETS.campus} alt="The ILEYS Academy campus in Akiba 2 Estate, South C" fill />
           </div>
         </div>
       </div>

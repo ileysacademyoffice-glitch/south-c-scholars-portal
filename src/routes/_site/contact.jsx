@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MapPin, Phone, Mail, Clock, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, MessageCircle, Navigation } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageHero from "@/components/site/PageHero";
-import { ASSETS, SCHOOL, waLink } from "@/lib/school";
+import { ASSETS, SCHOOL, directionsUrl, waLink } from "@/lib/school";
 
 export const Route = createFileRoute("/_site/contact")({
-  head: () => ({ meta: [{ title: "Contact Us | ILEYS Academy, Akiba 2 Estate, South C Nairobi" }, { name: "description", content: "Visit ILEYS Academy at Akiba 2 Estate, South C, near Masjid Noor. Call +254 716 888 115 or email ileysacademy.office@gmail.com." }] }),
+  head: () => ({ meta: [{ title: "Contact Us | ILEYS Academy, Akiba 2 Estate, South C Nairobi" }, { name: "description", content: "Visit ILEYS Academy at Akiba 2 Estate, South C, near Masjid Noor. Call +254 110 666 412 or email ileysacademy.office@gmail.com." }] }),
   component: Contact,
 });
 
@@ -29,8 +29,11 @@ function Contact() {
             <p className={LABEL}>Visit us</p>
             <p className="mt-2 flex gap-2.5 text-[0.9375rem] leading-relaxed">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-              <span>{SCHOOL.address}<br /><span className="text-muted-foreground">{SCHOOL.landmark}. Ask for directions to Masjid Noor; the school is nearby in Akiba 2 Estate.</span></span>
+              <span>{SCHOOL.address}<br /><span className="text-muted-foreground">{SCHOOL.landmark}.</span></span>
             </p>
+            <a href={directionsUrl()} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+              <Navigation className="h-4 w-4" aria-hidden="true" /> Get directions in Google Maps
+            </a>
           </div>
 
           <div className={ROW}>
@@ -80,7 +83,7 @@ function Contact() {
             title="Map to ILEYS Academy"
             className="aspect-[4/3] w-full rounded-3xl border border-border"
             loading="lazy"
-            src={`https://www.google.com/maps?q=${encodeURIComponent(SCHOOL.mapQuery)}&output=embed`}
+            src={SCHOOL.mapEmbedUrl || `https://www.google.com/maps?q=${encodeURIComponent(SCHOOL.mapQuery)}&output=embed`}
           />
         </div>
       </section>

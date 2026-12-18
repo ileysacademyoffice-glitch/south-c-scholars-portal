@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Banknote, CalendarDays, FileText, ArrowUpRight } from "lucide-react";
 import Eyebrow from "@/components/site/Eyebrow";
-import { waLink } from "@/lib/school";
 
 const ITEMS = [
   { icon: Banknote, color: "bg-navy text-navy-foreground", title: "School fees", text: "The 2026 fee structure, optional meals and transport.", to: "/fees" },
@@ -9,8 +8,9 @@ const ITEMS = [
     icon: CalendarDays,
     color: "bg-accent text-accent-foreground",
     title: "Term dates",
-    text: "Opening and closing dates are confirmed by the office each term.",
-    href: waLink("Assalamu alaikum, please share the opening and closing dates for this term at ILEYS Academy."),
+    text: "Opening and closing dates for each term.",
+    to: "/admissions",
+    hash: "term-dates",
   },
   { icon: FileText, color: "bg-primary text-primary-foreground", title: "Forms & documents", text: "What to bring when you apply, and the 2026 brochure.", to: "/admissions" },
 ];
@@ -36,7 +36,7 @@ export default function QuickLinks() {
               </>
             );
             return item.to ? (
-              <Link key={item.title} to={item.to} className={CARD}>{inner}</Link>
+              <Link key={item.title} to={item.to} hash={item.hash} className={CARD}>{inner}</Link>
             ) : (
               <a key={item.title} href={item.href} target="_blank" rel="noreferrer" className={CARD}>{inner}</a>
             );

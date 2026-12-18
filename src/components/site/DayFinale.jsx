@@ -7,7 +7,7 @@ export default function DayFinale({ photo }) {
   return (
     <Reveal>
       <div className="mt-16 grid items-center gap-8 rounded-[2rem] border border-navy-foreground/15 bg-navy-foreground/5 p-6 md:mt-20 md:grid-cols-12 md:p-10">
-        {photo && <Photo src={photo.image_url} alt={photo.title} className="aspect-[4/3] rounded-3xl md:col-span-7" />}
+        {photo && <Photo src={photo.image_url} alt={photo.alt_text || photo.title} className="aspect-[4/3] rounded-3xl md:col-span-7" />}
         <div className={photo ? "md:col-span-5" : "md:col-span-12"}>
           <p className="font-display text-2xl italic text-accent">And one day</p>
           <h3 className="mt-2 font-heading text-[clamp(1.6rem,3vw,2.25rem)] font-semibold leading-snug">

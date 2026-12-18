@@ -28,8 +28,8 @@ export default function SiteFooter() {
               {NAV.map((n) => (
                 <li key={n.to}><Link to={n.to} className={LINK}>{n.label}</Link></li>
               ))}
-              <li><Link to="/fees" className={LINK}>School Fees</Link></li>
-              <li><Link to="/video-studio" className={LINK}>Video Studio</Link></li>
+              <li><Link to="/uniform" className={LINK}>School Uniform</Link></li>
+              <li><Link to="/enquire" className={LINK}>Enquire</Link></li>
               <li><Link to="/privacy" className={LINK}>Privacy Policy</Link></li>
             </ul>
           </div>

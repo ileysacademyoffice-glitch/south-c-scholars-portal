@@ -42,7 +42,7 @@ function News() {
 
         {lead && (
           <article className="grid gap-8 border-b border-border pb-14 md:grid-cols-12 md:items-center">
-            {lead.image_url && <Photo src={lead.image_url} alt={lead.title} className="aspect-[3/2] rounded-3xl md:col-span-7" />}
+            {lead.image_url && <Photo src={lead.image_url} alt={lead.alt_text || lead.title} className="aspect-[3/2] rounded-3xl md:col-span-7" />}
             <div className={lead.image_url ? "md:col-span-5" : "md:col-span-12"}>
               <Meta item={lead} />
               <h2 className="mt-4 font-heading text-[clamp(1.8rem,3.5vw,2.75rem)] font-semibold leading-[1.1] text-navy">{headline(lead)}</h2>
@@ -56,7 +56,7 @@ function News() {
           <div className="mt-14 grid gap-10 sm:grid-cols-2">
             {rest.map((n) => (
               <article key={n.id} className="flex flex-col">
-                {n.image_url && <Photo src={n.image_url} alt={n.title} className="aspect-[3/2] rounded-3xl" />}
+                {n.image_url && <Photo src={n.image_url} alt={n.alt_text || n.title} className="aspect-[3/2] rounded-3xl" />}
                 <div className="pt-5">
                   <Meta item={n} />
                   <h2 className="mt-3 font-heading text-[1.5rem] font-semibold leading-tight text-navy">{headline(n)}</h2>

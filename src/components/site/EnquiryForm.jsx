@@ -1,13 +1,25 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { submitEnquiry } from "@/lib/server-fns";
+import { SCHOOL } from "@/lib/school";
 
 const TYPES = [["admission", "Admission enquiry", "Joining the school"], ["visit", "Book a school visit", "Come and see us"], ["general", "General question", "Anything else"]];
 const GRADES = ["Play Group", "PP1", "PP2", "Grade 1", "Grade 2", "Grade 3", "Grade 4", "Grade 5", "Grade 6", "Grade 7", "Grade 8"];
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const digits = (v) => v.replace(/\D/g, "");
+
+// Returns the first problem as a plain sentence, or "" when the form is fine.
+function problem(f) {
+  if (f.parent_name.trim().length < 2) return "Please enter the parent or guardian's full name.";
+  if (digits(f.phone).length < 7) return "Please enter a phone number we can reach you on (at least 7 digits).";
+  if (f.email && !EMAIL.test(f.email.trim())) return "That email address doesn't look right. Please check it, or leave it blank.";
+  return "";
+}
 
 const FIELD = "mt-2 w-full rounded-xl border border-input bg-background px-4 py-3 text-[0.9375rem] text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-navy focus:ring-2 focus:ring-navy/15";
 const LABEL = "text-sm font-medium text-navy";
@@ -17,13 +29,24 @@ export default function EnquiryForm({ initialType }) {
   const [f, setF] = useState({ type: initialType, parent_name: "", phone: "", email: "", child_grade: "", preferred_date: "", message: "" });
   const [state, setState] = useState("idle");
   const [error, setError] = useState("");
+  const openedAt = useRef(Date.now());
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
 
   const submit = async (e) => {
     e.preventDefault();
+    const issue = problem(f);
+    if (issue) { setError(issue); return; }
     setState("sending"); setError("");
-    try { await send({ data: f }); setState("done"); }
-    catch { setError("Please check your name and phone number, then try again."); setState("idle"); }
+    try {
+      await send({ data: { ...f, parent_name: f.parent_name.trim(), phone: f.phone.trim(), email: f.email.trim(), elapsed_ms: Date.now() - openedAt.current } });
+      setState("done");
+    } catch (err) {
+      const reach = `call or WhatsApp us on ${SCHOOL.phones[0].display}`;
+      setError(String(err?.message ?? "").includes("TOO_MANY")
+        ? `We have already received several enquiries from this number. Please ${reach}.`
+        : `We couldn't send your enquiry just now. Please try again in a moment, or ${reach}.`);
+      setState("idle");
+    }
   };
 
   if (state === "done") return (
@@ -40,7 +63,7 @@ export default function EnquiryForm({ initialType }) {
   );
 
   return (
-    <form onSubmit={submit} className="rounded-3xl border border-border bg-card p-6 md:p-10">
+    <form onSubmit={submit} noValidate className="relative rounded-3xl border border-border bg-card p-6 md:p-10">
       <p className={LABEL}>What is this about?</p>
       <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
         {TYPES.map(([v, l, hint]) => (
@@ -88,7 +111,12 @@ export default function EnquiryForm({ initialType }) {
         </div>
       </div>
 
-      {error && <p className="mt-5 text-sm text-destructive">{error}</p>}
+      {/* Spam trap: invisible to people, tempting to bots. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>Company<input tabIndex={-1} autoComplete="off" value={f.company ?? ""} onChange={set("company")} /></label>
+      </div>
+
+      {error && <p role="alert" className="mt-5 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{error}</p>}
 
       <p className="mt-6 text-[0.875rem] leading-relaxed text-muted-foreground">
         We use these details only to respond to your enquiry. See our <Link to="/privacy" className="text-primary underline underline-offset-4">Privacy Policy</Link>.

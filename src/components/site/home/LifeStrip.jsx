@@ -2,14 +2,13 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import Photo from "@/components/site/Photo";
 import LeadersStrip from "@/components/site/home/LeadersStrip";
-import { ILLUSTRATIVE } from "@/lib/imagery";
 
 const DOTS = ["bg-navy", "bg-primary", "bg-accent", "bg-primary"];
 
-export default function LifeStrip({ photos }) {
+export default function LifeStrip({ photos, swim }) {
   const items = [
-    ...photos.map((p) => ({ src: p.image_url, title: p.title })),
-    { src: ILLUSTRATIVE.swim, title: "Swimming, off campus", illustrative: true },
+    ...photos.map((p) => ({ src: p.image_url, title: p.title, alt: p.alt_text || p.title })),
+    { src: swim.src, title: "Swimming, off campus", alt: swim.alt, illustrative: swim.illustrative },
   ];
 
   return (
@@ -26,7 +25,7 @@ export default function LifeStrip({ photos }) {
         <div className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {items.map((p, i) => (
             <figure key={p.src}>
-              <Photo src={p.src} alt={p.title} illustrative={p.illustrative} className="aspect-[4/3] rounded-2xl" />
+              <Photo src={p.src} alt={p.alt ?? p.title} illustrative={p.illustrative} className="aspect-[4/3] rounded-2xl" />
               <figcaption className="mt-3 flex items-center gap-2 text-sm font-medium">
                 <span className={`h-2 w-2 shrink-0 rounded-full ${DOTS[i % 4]}`} />
                 {p.title}

@@ -4,8 +4,7 @@ import PageHero from "@/components/site/PageHero";
 import EnquiryForm from "@/components/site/EnquiryForm";
 import Eyebrow from "@/components/site/Eyebrow";
 import Photo from "@/components/site/Photo";
-import { ILLUSTRATIVE } from "@/lib/imagery";
-import { SCHOOL, waLink } from "@/lib/school";
+import { ASSETS, SCHOOL, waLink } from "@/lib/school";
 
 export const Route = createFileRoute("/_site/enquire")({
   validateSearch: (s) => ({ type: ["admission", "visit", "general"].includes(s.type) ? s.type : undefined }),
@@ -44,9 +43,8 @@ function Enquire() {
               </a>
             </div>
             <Photo
-              src={ILLUSTRATIVE.arrival}
-              alt="Illustration of a parent and child walking to a school gate"
-              illustrative
+              src={ASSETS.campus}
+              alt="The ILEYS Academy campus in Akiba 2 Estate, South C"
               className="mt-8 aspect-[4/5] rounded-3xl"
             />
           </div>

@@ -2,16 +2,16 @@ import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import Photo from "@/components/site/Photo";
-import { ASSETS } from "@/lib/school";
+import { ASSETS, MEDIA_CONSENT } from "@/lib/school";
 
 const FIXED = [
   { id: "campus", title: "Our campus in Akiba 2 Estate, South C", image_url: ASSETS.campus },
-  { id: "bus", title: "School transport (charged separately)", image_url: ASSETS.bus },
+  ...(MEDIA_CONSENT.schoolBus ? [{ id: "bus", title: "School transport (charged separately)", image_url: ASSETS.bus }] : []),
 ];
 
 export default function PhotoGallery({ photos }) {
   const [active, setActive] = useState(null);
-  const all = [...FIXED, ...photos.map((p) => ({ id: p.id, title: p.title, image_url: p.image_url }))].filter((p) => p.image_url);
+  const all = [...FIXED, ...photos.map((p) => ({ id: p.id, title: p.title, alt: p.alt_text || p.title, image_url: p.image_url }))].filter((p) => p.image_url);
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === "Escape") setActive(null); };
@@ -24,7 +24,7 @@ export default function PhotoGallery({ photos }) {
       <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3">
         {all.map((p) => (
           <button key={p.id ?? p.image_url} type="button" onClick={() => setActive(p)} className="group block text-left">
-            <Photo src={p.image_url} alt={p.title} className="aspect-square rounded-2xl" imgClass="transition-transform duration-500 group-hover:scale-[1.03]" />
+            <Photo src={p.image_url} alt={p.alt ?? p.title} className="aspect-square rounded-2xl" imgClass="transition-transform duration-500 group-hover:scale-[1.03]" />
             <p className="mt-2.5 text-sm text-muted-foreground">{p.title}</p>
           </button>
         ))}
@@ -46,7 +46,7 @@ export default function PhotoGallery({ photos }) {
           >
             <X className="h-5 w-5" />
           </button>
-          <Image src={active.image_url} alt={active.title} className="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain" />
+          <Image src={active.image_url} alt={active.alt ?? active.title} className="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain" />
           <p className="mt-4 text-center text-sm text-navy-foreground/80">{active.title}</p>
         </div>
       )}

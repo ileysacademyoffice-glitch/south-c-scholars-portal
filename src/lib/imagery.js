@@ -29,7 +29,58 @@ const FEATURED = {
   quranClass: "e2a4e9995ebba3c032ce3b8ac2e711d1_WhatsAppImage2026-12-14at121150.jpeg",
 };
 
-const matches = (photo, key) => Boolean(photo.image_url?.endsWith(FEATURED[key]));
+// The page positions an admin can fill by choosing a "Photo slot" on a published photo (Content.slot).
+// A real photo in a slot replaces the labelled illustration there, and its badge disappears.
+export const SLOTS = [
+  ["home-hero", "Home: main hero photo"],
+  ["home-second", "Home: second hero photo"],
+  ["world-academics", "Home: Academics card"],
+  ["quran-class", "Qur'an lesson (Home card, Academics, day story)"],
+  ["student-life", "Home: Student Life card"],
+  ["science-lab", "Science laboratory (Campus Life, day story)"],
+  ["ict-lab", "ICT laboratory (Campus Life)"],
+  ["swimming", "Swimming (Home, Campus Life)"],
+  ["skating", "Skating (Campus Life)"],
+  ["academics-hero", "Academics page hero"],
+  ["about-band", "About page wide photo"],
+  ["admissions-side", "Admissions page photo"],
+  ["campus-hero", "Campus Life page hero"],
+  ["school-bus", "School bus (day story)"],
+  ["day-finale", "Day story finale (graduation)"],
+];
+
+// What a slot shows while no real photo is published. Keep in step with the pages that use the slot.
+export const SLOT_FALLBACK = {
+  "home-hero": "Campus photo",
+  "home-second": "Any published photo, else AI illustration",
+  "world-academics": "Campus photo",
+  "quran-class": "AI illustration",
+  "student-life": "AI illustration",
+  "science-lab": "AI illustration",
+  "ict-lab": "AI illustration",
+  "swimming": "AI illustration",
+  "skating": "AI illustration",
+  "academics-hero": "Any published photo, else AI illustration",
+  "about-band": "Any published photo, else AI illustration",
+  "admissions-side": "Any published photo, else AI illustration",
+  "campus-hero": "AI illustration",
+  "school-bus": "AI illustration",
+  "day-finale": "Section hidden",
+};
+
+// Photos published before slots existed are still matched by file name (FEATURED) in these slots.
+// Keep in step with the realOr()/featured() calls on the pages.
+export const SLOT_LEGACY = {
+  "home-hero": ["gradKG", "gradRed"],
+  "quran-class": ["quranClass"],
+  "student-life": ["election", "vote", "trip", "kgCake"],
+  "campus-hero": ["trip", "gradKG", "gradRed"],
+  "day-finale": ["gradRed", "kgCake"],
+};
+
+// A published photo is found by its slot first, then (for photos uploaded before slots existed)
+// by the original file name in FEATURED.
+const matches = (photo, key) => photo.slot === key || Boolean(FEATURED[key] && photo.image_url?.endsWith(FEATURED[key]));
 
 export const featured = (photos, key) => photos.find((p) => matches(p, key)) ?? null;
 
@@ -48,4 +99,26 @@ export function pickPhotos(photos, keys, exclude = [], count = 3) {
     })
     .sort((a, b) => rank(a) - rank(b))
     .slice(0, count);
+}
+
+// A real published photo for one of the named subjects, or the labelled illustration when the
+// school has not published one yet. Returns { src, alt, illustrative } ready for <Photo>.
+export function realOr(photos, keys, fallback, exclude = []) {
+  for (const k of keys) {
+    const p = featured(photos, k);
+    if (p && !exclude.includes(p.image_url)) return { src: p.image_url, alt: p.alt_text || p.title, illustrative: false };
+  }
+  return { src: fallback.src, alt: fallback.alt, illustrative: fallback.illustrative ?? true };
+}
+
+// Slot or named photo first, then any unused published photo, else the labelled fallback.
+export function realOrAny(photos, keys, fallback, exclude = []) {
+  const hit = realOr(photos, keys, { ...fallback, illustrative: true }, exclude);
+  return hit.illustrative ? anyOr(photos, fallback, exclude) : hit;
+}
+
+// Any published photo not already used, else the fallback.
+export function anyOr(photos, fallback, exclude = []) {
+  const p = photos.find((x) => x.image_url && !exclude.includes(x.image_url));
+  return p ? { src: p.image_url, alt: p.alt_text || p.title, illustrative: false } : { src: fallback.src, alt: fallback.alt, illustrative: fallback.illustrative ?? true };
 }
