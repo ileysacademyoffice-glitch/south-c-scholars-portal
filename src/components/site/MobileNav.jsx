@@ -5,7 +5,7 @@ import { NAV, SCHOOL, waLink } from "@/lib/school";
 
 export default function MobileNav({ onClose }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 top-[84px] z-50 overflow-y-auto bg-background px-5 pb-10 pt-4 lg:hidden">
+    <div id="mobile-nav" className="fixed inset-x-0 bottom-0 top-[85px] z-50 overflow-y-auto overscroll-contain bg-background px-5 pb-10 pt-4 lg:hidden">
       <nav className="space-y-1">
         {NAV.map((n) => (
           <Link

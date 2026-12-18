@@ -3,7 +3,7 @@ import { SCHOOL } from "@/lib/school";
 
 const HEADING = "font-heading text-base font-semibold text-navy";
 const ICON = "mt-0.5 h-4 w-4 shrink-0 text-primary";
-const SOCIAL = "flex h-9 w-9 items-center justify-center rounded-full border border-border text-navy transition-colors hover:bg-secondary";
+const SOCIAL = "flex h-10 w-10 items-center justify-center rounded-full border border-border text-navy transition-colors hover:bg-secondary";
 
 export default function FooterContact() {
   return (
@@ -30,17 +30,17 @@ export default function FooterContact() {
 
       <div className="md:col-span-3">
         <p className={HEADING}>Talk to us</p>
-        <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+        <ul className="mt-3 space-y-0.5 text-sm text-muted-foreground">
           {SCHOOL.phones.map((p) => (
             <li key={p.tel}>
-              <a href={`tel:${p.tel}`} className="flex gap-2.5 transition-colors hover:text-navy">
+              <a href={`tel:${p.tel}`} className="flex gap-2.5 py-1.5 transition-colors hover:text-navy">
                 <Phone className={ICON} />
                 <span>{p.display} <span className="text-muted-foreground/70">({p.label})</span></span>
               </a>
             </li>
           ))}
           <li>
-            <a href={`mailto:${SCHOOL.email}`} className="flex gap-2.5 break-all transition-colors hover:text-navy">
+            <a href={`mailto:${SCHOOL.email}`} className="flex gap-2.5 break-all py-1.5 transition-colors hover:text-navy">
               <Mail className={ICON} />
               {SCHOOL.email}
             </a>

@@ -4,7 +4,7 @@ import BrandStripe from "@/components/site/BrandStripe";
 import FooterContact from "@/components/site/FooterContact";
 import { ASSETS, NAV, SCHOOL } from "@/lib/school";
 
-const LINK = "transition-colors hover:text-navy";
+const LINK = "block py-1.5 transition-colors hover:text-navy";
 
 export default function SiteFooter() {
   return (
@@ -24,7 +24,7 @@ export default function SiteFooter() {
 
           <div className="md:col-span-2">
             <p className="font-heading text-base font-semibold text-navy">School</p>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+            <ul className="mt-3 space-y-0.5 text-sm text-muted-foreground">
               {NAV.map((n) => (
                 <li key={n.to}><Link to={n.to} className={LINK}>{n.label}</Link></li>
               ))}

@@ -18,7 +18,7 @@ export default function LifeStrip({ photos, swim }) {
           <h2 className="font-heading text-[clamp(2.2rem,4.5vw,3.5rem)] font-semibold leading-[1.05] text-navy">
             Life at <span className="font-display font-normal italic text-primary">ILEYS</span>
           </h2>
-          <Link to="/campus-life" className="inline-flex items-center gap-2 font-medium text-primary underline-offset-4 hover:underline">
+          <Link to="/campus-life" className="inline-flex items-center gap-2 py-2 font-medium text-primary underline-offset-4 hover:underline">
             Campus life and gallery <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

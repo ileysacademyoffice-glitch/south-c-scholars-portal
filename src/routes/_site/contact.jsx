@@ -31,7 +31,7 @@ function Contact() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               <span>{SCHOOL.address}<br /><span className="text-muted-foreground">{SCHOOL.landmark}.</span></span>
             </p>
-            <a href={directionsUrl()} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
+            <a href={directionsUrl()} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-2 py-2 text-sm font-medium text-primary underline-offset-4 hover:underline">
               <Navigation className="h-4 w-4" aria-hidden="true" /> Get directions in Google Maps
             </a>
           </div>
@@ -41,7 +41,7 @@ function Contact() {
             <ul className="mt-2 space-y-1.5">
               {SCHOOL.phones.map((p) => (
                 <li key={p.tel}>
-                  <a href={`tel:${p.tel}`} className="flex gap-2.5 text-[0.9375rem] font-medium hover:text-primary">
+                  <a href={`tel:${p.tel}`} className="flex gap-2.5 py-1.5 text-[0.9375rem] font-medium hover:text-primary">
                     <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     {p.display} <span className="font-normal text-muted-foreground">({p.label})</span>
                   </a>
@@ -52,7 +52,7 @@ function Contact() {
 
           <div className={ROW}>
             <p className={LABEL}>Email us</p>
-            <a href={`mailto:${SCHOOL.email}`} className="mt-2 flex gap-2.5 break-all text-[0.9375rem] font-medium hover:text-primary">
+            <a href={`mailto:${SCHOOL.email}`} className="mt-1 flex gap-2.5 break-all py-1.5 text-[0.9375rem] font-medium hover:text-primary">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
               {SCHOOL.email}
             </a>

@@ -34,7 +34,7 @@ export default function HomeHero({ photo, secondPhoto }) {
               <Link to="/enquire" search={{ type: "visit" }}>Book a school visit</Link>
             </Button>
           </div>
-          <a href={`tel:${SCHOOL.phones[0].tel}`} className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-navy hover:text-primary">
+          <a href={`tel:${SCHOOL.phones[0].tel}`} className="mt-3 inline-flex items-center gap-2 py-2.5 text-sm font-medium text-navy hover:text-primary">
             <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
             Call the office: {SCHOOL.phones[0].display}
           </a>

@@ -7,7 +7,7 @@ export default function LeadersStrip() {
     <div className="mt-14 flex flex-wrap items-center gap-6 rounded-3xl bg-secondary p-6 md:p-8">
       <div className="mr-auto">
         <p className="font-heading text-xl font-semibold text-navy">Led by</p>
-        <Link to="/about" className="text-sm text-primary underline-offset-4 hover:underline">About the school</Link>
+        <Link to="/about" className="inline-block py-1.5 text-sm text-primary underline-offset-4 hover:underline">About the school</Link>
       </div>
       {LEADERS.map((l) => (
         <div key={l.name} className="flex items-center gap-3">

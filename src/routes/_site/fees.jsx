@@ -71,7 +71,7 @@ function Fees() {
             <li>School transport is charged separately.</li>
             <li>Admission is open throughout the year, subject to available vacancies.</li>
           </ul>
-          <Button asChild size="lg" variant="outline" className="h-12 w-fit rounded-full bg-background px-6 text-navy hover:bg-background/80 hover:text-navy">
+          <Button asChild size="lg" variant="outline" className="h-auto min-h-12 w-full whitespace-normal rounded-full bg-background px-6 py-3 text-center text-navy hover:bg-background/80 hover:text-navy sm:w-fit">
             <a href={ASSETS.brochure} target="_blank" rel="noreferrer">
               <Download className="h-4 w-4" /> Download the 2026 brochure (PDF)
             </a>

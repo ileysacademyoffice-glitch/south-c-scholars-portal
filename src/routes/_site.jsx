@@ -7,7 +7,7 @@ export const Route = createFileRoute("/_site")({ component: SiteLayout });
 
 function SiteLayout() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <SiteHeader />
       <main className="flex-1"><Outlet /></main>
       <SiteFooter />

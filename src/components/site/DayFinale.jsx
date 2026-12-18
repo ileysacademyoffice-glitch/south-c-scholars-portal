@@ -16,7 +16,7 @@ export default function DayFinale({ photo }) {
           <p className="mt-3 leading-relaxed text-navy-foreground/75">
             Graduation day is the reason for the ordinary Tuesday. The learner who started the morning with the Qur'an leaves ready for secondary school.
           </p>
-          <Link to="/campus-life" className="mt-5 inline-flex items-center gap-2 font-medium text-accent underline-offset-4 hover:underline">
+          <Link to="/campus-life" className="mt-3 inline-flex items-center gap-2 py-2 font-medium text-accent underline-offset-4 hover:underline">
             See more of school life <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
