@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import ContentForm from "@/components/admin/ContentForm";
 import { canPublish } from "@/components/admin/publishRules";
@@ -9,17 +9,17 @@ export const Route = createFileRoute("/_authed/admin/content")({ head: () => ({ 
 
 function ContentAdmin() {
   const qc = useQueryClient();
-  const { data } = useQuery({ queryKey: ["content"], queryFn: () => base44.entities.Content.filter({}, { sort: "-created_date", limit: 100 }) });
+  const { data } = useQuery({ queryKey: ["content"], queryFn: async () => { const { data, error } = await supabase.from("Content").select("*").order("created_date", { ascending: false }).limit(100); if (error) throw error; return data; } });
   const refresh = () => qc.invalidateQueries({ queryKey: ["content"] });
-  const toggle = async (c) => { await base44.entities.Content.update(c.id, { status: c.status === "published" ? "draft" : "published" }); refresh(); };
-  const remove = async (c) => { if (confirm("Delete this item?")) { await base44.entities.Content.delete(c.id); refresh(); } };
+  const toggle = async (c) => { const { error } = await supabase.from("Content").update({ status: c.status === "published" ? "draft" : "published" }).eq("id", c.id); if (error) alert(error.message); refresh(); };
+  const remove = async (c) => { if (confirm("Delete this item?")) { const { error } = await supabase.from("Content").delete().eq("id", c.id); if (error) alert(error.message); refresh(); } };
   return (
     <div>
       <h1 className="text-3xl">Website content</h1>
       <p className="mt-2 text-sm text-muted-foreground">News, staff profiles, achievements, testimonials and photographs. Items identifying a learner cannot be published until written consent is confirmed.</p>
       <ContentForm onSaved={refresh} />
       <div className="mt-8 space-y-3">
-        {(data?.items ?? []).map((c) => {
+        {(data ?? []).map((c) => {
           const check = canPublish(c);
           return (
             <div key={c.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-background p-4">

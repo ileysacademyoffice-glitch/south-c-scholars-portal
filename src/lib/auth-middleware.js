@@ -1,46 +1,42 @@
-import { createClientFromRequest, getAccessToken } from "@base44/sdk";
 import { createMiddleware } from "@tanstack/react-start";
 import { getRequest, setResponseStatus } from "@tanstack/react-start/server";
+import { createServerSupabase, supabase } from "@/lib/supabase";
 
-// Both middlewares hand handlers the same lazy `context.getBase44()`: a
-// function, not the client, because the client needs the platform headers and
-// a handler that never touches Base44 must still answer without them. The
-// platform sets those headers on every request that reaches the server; a
-// visitor's Authorization header makes the client act as that visitor.
-const withGetBase44 = (next, request = getRequest()) => {
+// Gives every handler a lazy `context.getSupabase()`: a Supabase client that acts as the
+// visitor (their Bearer token, if any), so Row Level Security applies to every query.
+const withGetSupabase = (next, request = getRequest()) => {
   let client;
-  return next({ context: { getBase44: () => (client ??= createClientFromRequest(request)) } });
+  const header = request.headers.get("authorization") ?? "";
+  const token = header.toLowerCase().startsWith("bearer ") ? header.slice(7).trim() : null;
+  return next({ context: { getSupabase: () => (client ??= createServerSupabase(token)) } });
 };
 
-// Applied to every server function by src/start.js: sends the visitor's Base44
-// access token with the call so `context.getBase44()` acts as the visitor (entity
-// access rules apply). Anonymous visitors send nothing and get an anonymous client.
+// Applied to every server function by src/start.js: sends the visitor's Supabase
+// access token with the call. Anonymous visitors send nothing.
 export const authMiddleware = createMiddleware({ type: "function" })
   .client(async ({ next }) => {
-    const token = typeof window === "undefined" ? null : getAccessToken();
+    let token = null;
+    if (typeof window !== "undefined") {
+      const { data } = await supabase.auth.getSession();
+      token = data.session?.access_token ?? null;
+    }
     return next({ headers: token ? { Authorization: `Bearer ${token}` } : {} });
   })
-  .server(({ next }) => withGetBase44(next));
+  .server(({ next }) => withGetSupabase(next));
 
-// Applied to every request by src/start.js, so a server route handler
-// (`server.handlers`) receives the same `context.getBase44()` as a server function.
-export const base44RequestMiddleware = createMiddleware({ type: "request" }).server(({ next, request }) =>
-  withGetBase44(next, request),
+// Applied to every request by src/start.js, so a server route handler gets the same `context.getSupabase()`.
+export const supabaseRequestMiddleware = createMiddleware({ type: "request" }).server(({ next, request }) =>
+  withGetSupabase(next, request),
 );
 
-// Only an auth rejection means "not signed in"; outages and rate limits propagate as themselves.
-const currentUser = (context) =>
-  context
-    .getBase44()
-    .auth.me()
-    .catch((error) => {
-      if (error?.status === 401 || error?.status === 403) return null;
-      throw error;
-    });
+// Validates the token with Supabase Auth (not just decoding it). Null when signed out.
+const currentUser = async (context) => {
+  const { data, error } = await context.getSupabase().auth.getUser();
+  if (error || !data?.user) return null;
+  return data.user;
+};
 
-// Neither middleware authenticates anyone. Add this to a server function that
-// needs a signed-in caller; it rejects anonymous callers and sets `context.user`:
-//   createServerFn().middleware([requireUser]).handler(({ context }) => context.user.id)
+// Add to a server function that needs a signed-in caller; sets `context.user`.
 export const requireUser = createMiddleware({ type: "function" }).server(async ({ next, context }) => {
   const user = await currentUser(context);
   if (!user) {
@@ -50,20 +46,14 @@ export const requireUser = createMiddleware({ type: "function" }).server(async (
   return next({ context: { user } });
 });
 
-// The same for a server route: `server: { middleware: [requireUserRoute], handlers }` answers
-// anonymous callers with 401 and sets `context.user`. Only on src/routes/api/* files: a route's
-// middleware also runs for every route under it, and page navigations carry no token.
+// The same for a server route (src/routes/api/* only).
 export const requireUserRoute = createMiddleware({ type: "request" }).server(async ({ next, context }) => {
   const user = await currentUser(context);
   if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
   return next({ context: { user } });
 });
 
-// Routes under src/routes/api/public-routes/ answer anyone, even on a Private app (webhooks, calendar
-// feeds, OAuth callbacks, unsubscribe links), so one whose caller can prove itself uses this middleware.
-// `verify({ request, context })` checks a signature, shared secret or signed token on a copy of
-// the request (the body stays readable) and returns the verified caller, or null for a 401:
-//   server: { middleware: [verifyCaller(verifyStripeSignature)], handlers }  // handlers read context.caller
+// For routes under src/routes/api/public-routes/ whose caller proves itself (signature, secret, token).
 export const verifyCaller = (verify) =>
   createMiddleware({ type: "request" }).server(async ({ next, request, context }) => {
     const caller = await verify({ request: request.clone(), context });

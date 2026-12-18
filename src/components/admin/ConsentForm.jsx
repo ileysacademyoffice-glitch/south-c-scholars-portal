@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -13,7 +13,8 @@ export default function ConsentForm({ onSaved }) {
   const save = async (e) => {
     e.preventDefault(); setBusy(true);
     const data = { ...f }; if (!data.date_signed) delete data.date_signed;
-    await base44.entities.MediaConsent.create(data);
+    const { error } = await supabase.from("MediaConsent").insert(data);
+    if (error) { setBusy(false); alert(error.message); return; }
     setF(EMPTY); setBusy(false); onSaved();
   };
   return (

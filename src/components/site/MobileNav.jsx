@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { MessageCircle, Phone } from "lucide-react";
+import { Lock, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NAV, SCHOOL, waLink } from "@/lib/school";
 
@@ -28,6 +28,11 @@ export default function MobileNav({ onClose }) {
           <a href={waLink()} target="_blank" rel="noreferrer">
             <MessageCircle className="h-4 w-4" /> WhatsApp us
           </a>
+        </Button>
+        <Button asChild size="lg" variant="outline" className="h-12 w-full rounded-full text-navy hover:bg-secondary hover:text-navy">
+          <Link to="/login" onClick={onClose}>
+            <Lock className="h-4 w-4" /> Admin Login
+          </Link>
         </Button>
         <a href={`tel:${SCHOOL.phones[0].tel}`} className="flex items-center justify-center gap-2 pt-2 text-sm text-muted-foreground">
           <Phone className="h-4 w-4" /> {SCHOOL.phones[0].display}

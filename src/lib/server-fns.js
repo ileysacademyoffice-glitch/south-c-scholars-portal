@@ -4,11 +4,16 @@ import { z } from "zod";
 export const listPublished = createServerFn({ method: "GET" })
   .validator(z.object({ kinds: z.array(z.enum(["news", "staff", "achievement", "testimonial", "photo"])).max(5) }))
   .handler(async ({ data, context }) => {
-    const page = await context.getBase44().entities.Content.filter(
-      { status: "published", kind: { $in: data.kinds } },
-      { sort: "-created_date", limit: 60 }
-    );
-    return page.items;
+    const { data: rows, error } = await context
+      .getSupabase()
+      .from("Content")
+      .select("*")
+      .eq("status", "published")
+      .in("kind", data.kinds)
+      .order("created_date", { ascending: false })
+      .limit(60);
+    if (error) throw new Error(error.message);
+    return rows;
   });
 
 export const submitEnquiry = createServerFn({ method: "POST" })
@@ -23,6 +28,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
   }))
   .handler(async ({ data, context }) => {
     const clean = Object.fromEntries(Object.entries(data).filter(([, v]) => v !== ""));
-    await context.getBase44().entities.Enquiry.create({ ...clean, status: "new" });
+    const { error } = await context.getSupabase().from("Enquiry").insert({ ...clean, status: "new" });
+    if (error) throw new Error(error.message);
     return { ok: true };
   });

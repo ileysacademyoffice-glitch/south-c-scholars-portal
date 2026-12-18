@@ -11,7 +11,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@base44/sdk": "^0.8.67",
     "@base44/vite-plugin": "^1.0.56",
     "@hello-pangea/dnd": "^18.0.1",
     "@hookform/resolvers": "^5.9.1",
@@ -44,6 +43,7 @@
     "@radix-ui/react-tooltip": "^1.1.8",
     "@stripe/react-stripe-js": "^3.10.0",
     "@stripe/stripe-js": "^5.2.0",
+    "@supabase/supabase-js": "^2.120.1",
     "@tanstack/ai": "^1.5.0",
     "@tanstack/ai-openai": "^1.1.1",
     "@tanstack/ai-react": "^1.0.2",

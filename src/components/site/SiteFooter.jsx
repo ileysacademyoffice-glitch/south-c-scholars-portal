@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Lock } from "lucide-react";
 import BrandStripe from "@/components/site/BrandStripe";
 import FooterContact from "@/components/site/FooterContact";
 import { ASSETS, NAV, SCHOOL } from "@/lib/school";
@@ -38,6 +39,11 @@ export default function SiteFooter() {
       </div>
       <div className="border-t border-border py-5 text-center text-xs text-muted-foreground">
         © {new Date().getUTCFullYear()} {SCHOOL.name}, South C, Nairobi
+        <span aria-hidden="true" className="mx-2">·</span>
+        <Link to="/login" className="inline-flex items-center gap-1 font-medium text-navy hover:underline">
+          <Lock className="h-3 w-3" aria-hidden="true" />
+          Admin Login
+        </Link>
       </div>
       <BrandStripe />
     </footer>

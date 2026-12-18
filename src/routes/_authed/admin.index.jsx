@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/_authed/admin/")({ head: () => ({ meta: [{ title: "Enquiries | ILEYS Admin" }] }), component: Enquiries });
 
 function Enquiries() {
   const qc = useQueryClient();
-  const { data, isLoading } = useQuery({ queryKey: ["enquiries"], queryFn: () => base44.entities.Enquiry.filter({}, { sort: "-created_date", limit: 100 }) });
-  const setStatus = async (id, status) => { await base44.entities.Enquiry.update(id, { status }); qc.invalidateQueries({ queryKey: ["enquiries"] }); };
-  const items = data?.items ?? [];
+  const { data, isLoading } = useQuery({ queryKey: ["enquiries"], queryFn: async () => { const { data, error } = await supabase.from("Enquiry").select("*").order("created_date", { ascending: false }).limit(100); if (error) throw error; return data; } });
+  const setStatus = async (id, status) => { const { error } = await supabase.from("Enquiry").update({ status }).eq("id", id); if (error) { alert(error.message); return; } qc.invalidateQueries({ queryKey: ["enquiries"] }); };
+  const items = data ?? [];
   return (
     <div>
       <h1 className="text-3xl">Enquiries</h1>

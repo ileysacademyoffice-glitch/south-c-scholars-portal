@@ -1,45 +1,57 @@
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createContext, useContext, useMemo } from "react";
-import { base44 } from "@/api/base44Client";
-import { currentUrl } from "@/lib/authReturnTo";
+import { createContext, useContext, useEffect, useMemo } from "react";
+import { supabase } from "@/lib/supabase";
+
+// Admin rights live in the user's `app_metadata.role` (only settable from the Supabase
+// dashboard / SQL, never by the user). The same claim drives the RLS policies.
+const withRole = (user) => (user ? { ...user, role: user.app_metadata?.role ?? "user" } : null);
 
 /**
- * The visitor, resolved once per page load and cached in the router's QueryClient:
- * the login gate (src/components/auth/AuthGate.jsx) reads it with
- * `context.queryClient.ensureQueryData(authQuery)`, components with `useAuth()`.
- * Resolves to `{ user, error }`: an anonymous visitor (no token, or a 401/403) is `{ user: null, error: null }`.
- * Anything else, an outage (429, 503) or a request that never got an answer, rejects instead,
- * so it is never cached as "signed out" and the next read asks again.
+ * The visitor, resolved once per page load and cached in the router's QueryClient.
+ * Resolves to `{ user, error }`; an anonymous visitor is `{ user: null, error: null }`.
+ * A real outage rejects, so it is never cached as "signed out".
  */
 export const authQuery = queryOptions({
   queryKey: ["auth", "me"],
   queryFn: async () => {
-    // No token means no session; /me could only answer 401.
-    if (!base44.auth.hasToken()) return { user: null, error: null };
-    try {
-      return { user: await base44.auth.me(), error: null };
-    } catch (err) {
-      if (err?.data?.extra_data?.reason === "user_not_registered") {
-        return { user: null, error: { type: "user_not_registered", message: "Not registered" } };
-      }
-      if (err?.status === 401 || err?.status === 403) return { user: null, error: null };
-      throw err;
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) return { user: null, error: null };
+    const { data, error } = await supabase.auth.getUser();
+    if (error) {
+      if (error.status === 401 || error.status === 403) return { user: null, error: null };
+      throw error;
     }
+    return { user: withRole(data.user), error: null };
   },
   staleTime: Infinity,
   retry: false,
 });
 
+// Turns Supabase's auth errors into messages a parent or teacher can act on.
+export function friendlyAuthError(err) {
+  const msg = String(err?.message ?? "").toLowerCase();
+  if (err?.code === "invalid_credentials" || msg.includes("invalid login credentials")) return "Incorrect email or password. Please check and try again.";
+  if (err?.code === "email_not_confirmed" || msg.includes("email not confirmed")) return "Your email address has not been confirmed yet. Check your inbox for the confirmation link.";
+  if (err?.status === 429 || msg.includes("rate limit") || msg.includes("too many")) return "Too many attempts. Please wait a few minutes and try again.";
+  if (msg.includes("fetch") || msg.includes("network")) return "We couldn't reach the server. Check your internet connection and try again.";
+  if (msg.includes("banned") || msg.includes("disabled")) return "This account has been disabled. Please contact the school office.";
+  return err?.message || "Something went wrong. Please try again.";
+}
+
 const AuthContext = createContext(null);
 
-/**
- * Client-side session state. The server renders every page anonymously and the
- * query only runs in the browser after hydration, so the first client render
- * matches the server markup. Gate user-specific UI on `isLoadingAuth`.
- */
 export function AuthProvider({ children }) {
   const queryClient = useQueryClient();
   const { data, error, isPending } = useQuery(authQuery);
+
+  useEffect(() => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
+        queryClient.invalidateQueries({ queryKey: authQuery.queryKey });
+      }
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [queryClient]);
 
   const value = useMemo(
     () => ({
@@ -47,15 +59,23 @@ export function AuthProvider({ children }) {
       isAuthenticated: !!data?.user,
       isLoadingAuth: isPending,
       authError: data?.error ?? (error ? { type: "unknown", message: error.message ?? "Failed to load session" } : null),
-      refresh: () => queryClient.fetchQuery({ ...authQuery, staleTime: 0 }),
-      logout: () => {
-        queryClient.setQueryData(authQuery.queryKey, { user: null, error: null });
-        base44.auth.logout(window.location.origin);
+      // Email/password sign-in. Resolves to the signed-in user (with .role); throws a friendly Error.
+      signIn: async (email, password) => {
+        const { data: result, error: signInError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        if (signInError) throw new Error(friendlyAuthError(signInError));
+        const signedIn = withRole(result.user);
+        queryClient.setQueryData(authQuery.queryKey, { user: signedIn, error: null });
+        return signedIn;
       },
-      // Full-page sign-in: /login with the current page as the way back. A hard
-      // navigation on purpose — on an app served behind the platform login the
-      // platform answers /login itself; an app with its own auth pages serves its /login route.
-      navigateToLogin: () => base44.auth.redirectToLogin(currentUrl()),
+      refresh: () => queryClient.fetchQuery({ ...authQuery, staleTime: 0 }),
+      logout: async () => {
+        await supabase.auth.signOut();
+        queryClient.setQueryData(authQuery.queryKey, { user: null, error: null });
+        window.location.href = "/login";
+      },
+      navigateToLogin: () => {
+        window.location.href = `/login?returnTo=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+      },
     }),
     [data, error, isPending, queryClient],
   );

@@ -1,23 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth-middleware";
-import { CLIP_SECONDS, STYLE_IDS, styleById } from "@/lib/video-studio";
+import { STYLE_IDS } from "@/lib/video-studio";
 
-const signedIn = (context) =>
-  context
-    .getBase44()
-    .auth.me()
-    .catch((error) => {
-      if (error?.status === 401 || error?.status === 403) return null;
-      throw error;
-    });
-
-// A signed-in visitor renders a fresh clip; everyone else is shown an example clip,
-// so a public visitor can never spend the school's integration credits.
-export const getVideoStudio = createServerFn({ method: "GET" }).handler(async ({ context }) => {
-  const user = await signedIn(context);
-  return { mode: user ? "live" : "demo", needsSignIn: !user };
-});
+// Supabase has no video-generation service, so the studio always shows its example clips.
+export const getVideoStudio = createServerFn({ method: "GET" }).handler(async () => ({ mode: "demo", needsSignIn: false }));
 
 export const generateVideoClip = createServerFn({ method: "POST" })
   .middleware([requireUser])
@@ -28,13 +15,6 @@ export const generateVideoClip = createServerFn({ method: "POST" })
       aspect: z.enum(["16:9", "9:16"]),
     })
   )
-  .handler(async ({ data, context }) => {
-    const prompt = `${data.prompt.trim().replace(/\.$/, "")}. ${styleById(data.style).prompt}.`;
-    const result = await context.getBase44().asServiceRole.integrations.Core.GenerateVideo({
-      prompt,
-      aspect_ratio: data.aspect,
-      duration: CLIP_SECONDS,
-      generate_audio: false,
-    });
-    return { url: result.url };
+  .handler(async () => {
+    throw new Error("Video generation is not available.");
   });

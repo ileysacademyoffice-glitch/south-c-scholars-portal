@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { supabase, MEDIA_BUCKET } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,12 +15,17 @@ export default function ContentForm({ onSaved }) {
   const upload = async (e) => {
     const file = e.target.files?.[0]; if (!file) return;
     setBusy(true);
-    const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
-    setF((p) => ({ ...p, image_url: file_url })); setBusy(false);
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const path = `content/${crypto.randomUUID()}.${ext}`;
+    const { error } = await supabase.storage.from(MEDIA_BUCKET).upload(path, file, { contentType: file.type });
+    if (error) { setBusy(false); alert(error.message); return; }
+    const { data } = supabase.storage.from(MEDIA_BUCKET).getPublicUrl(path);
+    setF((p) => ({ ...p, image_url: data.publicUrl })); setBusy(false);
   };
   const save = async (e) => {
     e.preventDefault(); setBusy(true);
-    await base44.entities.Content.create({ ...f, status: "draft" });
+    const { error } = await supabase.from("Content").insert({ ...f, status: "draft" });
+    if (error) { setBusy(false); alert(error.message); return; }
     setF(EMPTY); setBusy(false); onSaved();
   };
 

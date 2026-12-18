@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Lock, Menu, X } from "lucide-react";
 import BrandStripe from "@/components/site/BrandStripe";
 import MobileNav from "@/components/site/MobileNav";
 import { ASSETS, NAV, SCHOOL } from "@/lib/school";
@@ -37,6 +37,10 @@ export default function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <Link to="/login" className="hidden h-11 items-center gap-2 rounded-full border border-navy/30 px-4 text-sm font-medium text-navy transition-colors hover:bg-secondary md:inline-flex">
+              <Lock className="h-4 w-4" aria-hidden="true" />
+              Admin Login
+            </Link>
             <Link to="/enquire" className="hidden h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-medium text-navy-foreground transition-colors hover:bg-navy/90 md:inline-flex">
               <span className="h-2 w-2 rounded-full bg-primary" />
               Enquire
