@@ -33,3 +33,6 @@ src/routeTree.gen.ts
 base44/.app.jsonc
 
 supabase/.temp/
+
+# Netlify local build output
+.netlify

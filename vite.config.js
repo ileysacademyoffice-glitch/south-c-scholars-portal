@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import base44 from "@base44/vite-plugin";
-import { cloudflare } from "@cloudflare/vite-plugin";
+import netlify from "@netlify/vite-plugin-tanstack-start";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
@@ -24,6 +25,8 @@ const BROWSER_PREBUNDLE = [
 ];
 
 export default defineConfig({
+  // Netlify has no `cloudflare:workers`; Base44's managed error-capture file imports it, so point it at a Node shim.
+  resolve: { alias: { "cloudflare:workers": fileURLToPath(new URL("./src/lib/shims/cloudflare-workers.js", import.meta.url)) } },
   optimizeDeps: { include: [...PREBUNDLE, ...BROWSER_PREBUNDLE] },
   environments: {
     ssr: {
@@ -40,9 +43,8 @@ export default defineConfig({
       analyticsTracker: true,
       visualEditAgent: true,
     }),
-    // No inspector: a restarted dev server would race the old one for port 9229 and crash.
-    cloudflare({ viteEnvironment: { name: "ssr" }, inspectorPort: false }),
     tanstackStart({ srcDirectory: "src" }),
+    netlify(),
     react(),
   ],
 });
